@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#1F242E;-webkit-font-smoothing:antialiased;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-thumb{background:#d6d1c6;border-radius:8px;border:2px solid transparent;background-clip:content-box;}
+::-webkit-scrollbar-track{background:transparent;}
+.ico{display:inline-flex;align-items:center;justify-content:center;}
+</style>
+</helmet>
+
+<div style="display:flex;height:100vh;width:100%;overflow:hidden;background:#EEF1F6;font-size:14px;">
+
+  <!-- SIDEBAR -->
+  <aside style="width:250px;flex:none;background:#1E2532;display:flex;flex-direction:column;color:#9aa3b2;">
+    <div style="padding:20px 20px 16px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,0.07);">
+      <div style="width:34px;height:34px;border-radius:9px;background:#2F6BD6;display:flex;align-items:center;justify-content:center;flex:none;"><span class="ico" style="color:#fff;font-size:19px;">{{ ico_briefcase }}</span></div>
+      <div style="line-height:1.15;">
+        <div style="color:#fff;font-weight:700;font-size:14px;">Sistema de Vacantes</div>
+        <div style="font-size:11px;color:#6b7488;letter-spacing:.02em;">Reclutamiento corporativo</div>
+      </div>
+    </div>
+
+    <div style="padding:14px 16px 8px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5d6678;">Vista de {{ roleLabel }}</div>
+    <nav style="flex:1;overflow-y:auto;padding:0 12px 12px;display:flex;flex-direction:column;gap:2px;">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="6">
+        <div onClick="{{ item.onClick }}" style="{{ item.style }}" style-hover="background:rgba(255,255,255,0.05);">
+          <span style="{{ item.barStyle }}"></span>
+          <span class="ico" style="font-size:18px;flex:none;">{{ item.iconEl }}</span>
+          <span style="flex:1;">{{ item.label }}</span>
+          <sc-if value="{{ item.badge }}" hint-placeholder-val="">
+            <span style="{{ item.badgeStyle }}">{{ item.badge }}</span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </nav>
+
+    <div style="padding:12px;border-top:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:11px;">
+      <div style="width:32px;height:32px;border-radius:8px;background:#E9DCCB;color:#8A5A2B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none;">{{ userInitials }}</div>
+      <div style="flex:1;line-height:1.2;min-width:0;">
+        <div style="color:#dfe3ea;font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ userName }}</div>
+        <div style="font-size:11px;color:#6b7488;">{{ roleLabel }}</div>
+      </div>
+      <span class="ico" style="font-size:16px;cursor:pointer;">{{ ico_settings }}</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+
+    <!-- TOPBAR -->
+    <header style="height:60px;flex:none;background:#fff;border-bottom:1px solid #D5DCE8;display:flex;align-items:center;padding:0 24px;gap:18px;">
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:700;font-size:16px;color:#1F242E;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ viewTitle }}</div>
+        <div style="font-size:12px;color:#8a8f99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ viewSubtitle }}</div>
+      </div>
+
+      <div style="display:flex;align-items:center;background:#E8EDF5;border:1px solid #D5DCE8;border-radius:9px;padding:3px;gap:2px;">
+        <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4">
+          <div onClick="{{ r.onClick }}" title="{{ r.label }}" style="{{ r.style }}">
+            <span class="ico" style="font-size:15px;">{{ r.iconEl }}</span>
+            <span>{{ r.short }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:6px;background:#EDF1F7;border:1px solid #D5DCE8;border-radius:9px;padding:8px 11px;width:240px;">
+        <span class="ico" style="font-size:15px;color:#9a9ea8;">{{ ico_search }}</span>
+        <input value="{{ search }}" onInput="{{ onSearch }}" placeholder="Buscar vacante, folio…" style="border:none;background:transparent;outline:none;font-family:inherit;font-size:13px;width:100%;color:#1F242E;"/>
+      </div>
+
+      <div style="position:relative;cursor:pointer;" onClick="{{ openNotifs }}">
+        <span class="ico" style="font-size:20px;color:#6b7280;">{{ ico_bell }}</span>
+        <span style="position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:#C9453B;border:2px solid #fff;"></span>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main style="flex:1;overflow-y:auto;padding:26px 36px 60px;">
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px;">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="5">
+            <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:16px 16px 14px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <span style="{{ k.iconWrap }}"><span class="ico" style="font-size:17px;">{{ k.iconEl }}</span></span>
+                <span style="{{ k.deltaStyle }}">{{ k.delta }}</span>
+              </div>
+              <div style="font-size:27px;font-weight:800;color:#1F242E;line-height:1;">{{ k.value }}</div>
+              <div style="font-size:12px;color:#8a8f99;margin-top:5px;">{{ k.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:18px;">
+          <!-- pipeline -->
+          <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:20px 22px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+              <div style="font-weight:700;font-size:15px;">Embudo de vacantes activas</div>
+              <span class="mono" style="font-size:11.5px;color:#9a9ea8;">Junio 2026</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:13px;">
+              <sc-for list="{{ pipeline }}" as="p" hint-placeholder-count="6">
+                <div style="display:flex;align-items:center;gap:14px;cursor:pointer;" onClick="{{ p.onClick }}">
+                  <div style="width:170px;flex:none;display:flex;align-items:center;gap:9px;font-size:13px;color:#3a4250;font-weight:500;">
+                    <span style="{{ p.dot }}"></span>{{ p.label }}
+                  </div>
+                  <div style="flex:1;height:9px;background:#E8EDF5;border-radius:6px;overflow:hidden;">
+                    <div style="{{ p.barStyle }}"></div>
+                  </div>
+                  <div class="mono" style="width:28px;text-align:right;font-size:13px;font-weight:600;color:#1F242E;">{{ p.count }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <!-- activity -->
+          <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:20px 22px;">
+            <div style="font-weight:700;font-size:15px;margin-bottom:16px;">Actividad reciente</div>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <sc-for list="{{ activity }}" as="a" hint-placeholder-count="5">
+                <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #F2EFE9;">
+                  <span style="{{ a.iconWrap }}"><span class="ico" style="font-size:14px;">{{ a.iconEl }}</span></span>
+                  <div style="flex:1;line-height:1.35;">
+                    <div style="font-size:12.5px;color:#2b313c;">{{ a.text }}</div>
+                    <div style="font-size:11px;color:#a2a6b0;margin-top:2px;">{{ a.meta }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <!-- my queue -->
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:20px 22px;margin-top:18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div style="font-weight:700;font-size:15px;">Requiere tu atención</div>
+            <div onClick="{{ goBandeja }}" style="font-size:12.5px;color:#2F6BD6;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;">Ver bandeja completa <span class="ico">{{ ico_arrow_right }}</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <sc-for list="{{ attention }}" as="v" hint-placeholder-count="3">
+              <div onClick="{{ v.onClick }}" style="display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid #D8DFE9;border-radius:10px;cursor:pointer;" style-hover="border-color:#cdd6e6;background:#FAFBFE;">
+                <span class="mono" style="font-size:11.5px;color:#9a9ea8;width:118px;flex:none;">{{ v.id }}</span>
+                <span style="font-weight:600;font-size:13.5px;flex:1;">{{ v.puesto }}</span>
+                <span style="font-size:12px;color:#7b818c;width:110px;">{{ v.depto }}</span>
+                <span style="{{ v.statusStyle }}">{{ v.statusLabel }}</span>
+                <span style="font-size:12px;color:#9a9ea8;width:130px;text-align:right;">{{ v.cta }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===================== BANDEJA RH ===================== -->
+      <sc-if value="{{ isBandeja }}" hint-placeholder-val="">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+          <div style="display:flex;background:#fff;border:1px solid #D5DCE8;border-radius:9px;padding:3px;gap:2px;">
+            <sc-for list="{{ statusFilters }}" as="f" hint-placeholder-count="5">
+              <div onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }} <span style="opacity:.6;">{{ f.count }}</span></div>
+            </sc-for>
+          </div>
+          <div style="flex:1;"></div>
+          <div style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #D5DCE8;border-radius:9px;padding:8px 12px;">
+            <span class="ico" style="font-size:14px;color:#9a9ea8;">{{ ico_filter }}</span>
+            <select value="{{ deptFilter }}" onChange="{{ onDeptFilter }}" style="border:none;background:transparent;outline:none;font-family:inherit;font-size:13px;color:#3a4250;font-weight:500;cursor:pointer;">
+              <sc-for list="{{ deptOptions }}" as="d" hint-placeholder-count="5">
+                <option value="{{ d.value }}">{{ d.label }}</option>
+              </sc-for>
+            </select>
+          </div>
+          <div onClick="{{ openNuevaSolicitud }}" style="display:flex;align-items:center;gap:7px;background:#2F6BD6;color:#fff;font-weight:600;font-size:13px;padding:9px 15px;border-radius:9px;cursor:pointer;" style-hover="background:#2657B8;"><span class="ico" style="font-size:15px;">{{ ico_plus }}</span>Nueva solicitud</div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;overflow:hidden;">
+          <div style="display:grid;grid-template-columns:130px 1.6fr 1fr 0.9fr 150px 90px 70px;gap:12px;padding:12px 18px;background:#F3F6FA;border-bottom:1px solid #D8DFE9;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9a9ea8;">
+            <div>Folio</div><div>Puesto</div><div>Departamento</div><div>Tipo</div><div>Estatus</div><div style="text-align:center;">Prospectos</div><div style="text-align:center;">Días</div>
+          </div>
+          <sc-for list="{{ vacancies }}" as="v" hint-placeholder-count="7">
+            <div onClick="{{ v.onClick }}" style="display:grid;grid-template-columns:130px 1.6fr 1fr 0.9fr 150px 90px 70px;gap:12px;padding:14px 18px;border-bottom:1px solid #ECF0F6;align-items:center;cursor:pointer;" style-hover="background:#FAFBFE;">
+              <div class="mono" style="font-size:12px;color:#2F6BD6;font-weight:500;">{{ v.id }}</div>
+              <div style="font-weight:600;font-size:13.5px;color:#1F242E;">{{ v.puesto }}</div>
+              <div style="font-size:13px;color:#6b7280;">{{ v.depto }}</div>
+              <div style="font-size:12.5px;color:#6b7280;">{{ v.tipo }}</div>
+              <div><span style="{{ v.statusStyle }}">{{ v.statusLabel }}</span></div>
+              <div style="text-align:center;font-size:13px;font-weight:600;color:{{ v.prospectColor }};">{{ v.prospectos }}</div>
+              <div class="mono" style="text-align:center;font-size:12.5px;color:#8a8f99;">{{ v.dias }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===================== DETALLE DE VACANTE ===================== -->
+      <sc-if value="{{ isVacante }}" hint-placeholder-val="">
+      <div>
+        <div onClick="{{ goBandeja }}" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#8a8f99;font-weight:500;cursor:pointer;margin-bottom:14px;"><span class="ico">{{ ico_arrow_left }}</span> Bandeja de vacantes</div>
+
+        <!-- header card -->
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:14px;padding:22px 24px;margin-bottom:16px;">
+          <div style="display:flex;align-items:flex-start;gap:18px;">
+            <div style="width:50px;height:50px;border-radius:12px;background:#EDF2FC;display:flex;align-items:center;justify-content:center;flex:none;"><span class="ico" style="font-size:24px;color:#2F6BD6;">{{ activeVac.deptEl }}</span></div>
+            <div style="flex:1;">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:5px;">
+                <span class="mono" style="font-size:12.5px;color:#9a9ea8;">{{ activeVac.id }}</span>
+                <span style="font-size:12px;color:#b0b4bc;">·</span>
+                <span style="font-size:12.5px;color:#8a8f99;">{{ activeVac.tipo }}</span>
+              </div>
+              <div style="font-size:21px;font-weight:800;color:#1F242E;line-height:1.1;">{{ activeVac.puesto }}</div>
+              <div style="display:flex;gap:22px;margin-top:12px;flex-wrap:wrap;">
+                <div style="font-size:12.5px;color:#6b7280;"><span class="ico" style="color:#a2a6b0;">{{ ico_building_2 }}</span> {{ activeVac.depto }}</div>
+                <div style="font-size:12.5px;color:#6b7280;"><span class="ico" style="color:#a2a6b0;">{{ ico_user }}</span> Solicita: {{ activeVac.solicitante }}</div>
+                <div style="font-size:12.5px;color:#6b7280;"><span class="ico" style="color:#a2a6b0;">{{ ico_calendar }}</span> Apertura: {{ activeVac.apertura }}</div>
+                <div style="font-size:12.5px;color:#6b7280;"><span class="ico" style="color:#a2a6b0;">{{ ico_clock }}</span> {{ activeVac.dias }} días abierta</div>
+              </div>
+            </div>
+            <sc-if value="{{ isNotSolicitante }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;gap:8px;flex:none;">
+              <div onClick="{{ openImprimir }}" style="display:flex;align-items:center;gap:6px;border:1px solid #CDD5E2;color:#3a4250;font-weight:600;font-size:12.5px;padding:8px 13px;border-radius:9px;cursor:pointer;" style-hover="background:#F3F6FA;"><span class="ico" style="font-size:15px;">{{ ico_printer }}</span>Imprimir</div>
+              <div onClick="{{ openRegistrarProspecto }}" style="display:flex;align-items:center;gap:6px;background:#2F6BD6;color:#fff;font-weight:600;font-size:12.5px;padding:8px 13px;border-radius:9px;cursor:pointer;" style-hover="background:#2657B8;"><span class="ico" style="font-size:15px;">{{ ico_user_plus }}</span>Registrar prospecto</div>
+            </div>
+            </sc-if>
+          </div>
+        </div>
+
+        <!-- tabs — solo para RH/aprobador/admin -->
+        <sc-if value="{{ isNotSolicitante }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:2px;border-bottom:1px solid #D5DCE8;margin-bottom:20px;">
+          <sc-for list="{{ vacTabs }}" as="t" hint-placeholder-count="6">
+            <div onClick="{{ t.onClick }}" style="{{ t.style }}">
+              {{ t.label }}
+              <sc-if value="{{ t.badge }}" hint-placeholder-val=""><span style="{{ t.badgeStyle }}">{{ t.badge }}</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+
+        <!-- VISTA SOLICITANTE: una sola página sin tabs -->
+        <sc-if value="{{ isSolicitante }}" hint-placeholder-val="">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <!-- Datos + Ruta -->
+          <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:18px;">
+            <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:22px 24px;">
+              <div style="font-weight:700;font-size:14px;margin-bottom:16px;color:#1F242E;">Datos de la solicitud</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;">
+                <sc-for list="{{ solicitudCampos }}" as="c" hint-placeholder-count="8">
+                  <div>
+                    <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#a2a6b0;margin-bottom:4px;">{{ c.label }}</div>
+                    <div style="font-size:13.5px;color:#2b313c;font-weight:500;">{{ c.value }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="margin-top:20px;padding-top:18px;border-top:1px solid #ECF0F6;">
+                <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#a2a6b0;margin-bottom:6px;">Justificación</div>
+                <div style="font-size:13.5px;color:#3a4250;line-height:1.55;">{{ activeVac.justificacion }}</div>
+              </div>
+            </div>
+            <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:22px 24px;">
+              <div style="font-weight:700;font-size:14px;margin-bottom:16px;color:#1F242E;">Ruta de aprobación</div>
+              <div style="display:flex;flex-direction:column;">
+                <sc-for list="{{ aprobacionPasos }}" as="s" hint-placeholder-count="3">
+                  <div style="display:flex;gap:13px;">
+                    <div style="display:flex;flex-direction:column;align-items:center;">
+                      <span style="{{ s.dotStyle }}"><span class="ico" style="font-size:13px;">{{ s.iconEl }}</span></span>
+                      <span style="{{ s.lineStyle }}"></span>
+                    </div>
+                    <div style="padding-bottom:18px;flex:1;">
+                      <div style="font-size:13px;font-weight:600;color:#2b313c;">{{ s.rol }}</div>
+                      <div style="font-size:12px;color:#8a8f99;">{{ s.persona }}</div>
+                      <div style="{{ s.tagStyle }}">{{ s.estado }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <!-- Prospectos (solo lectura) -->
+          <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;overflow:hidden;">
+            <div style="padding:15px 20px;border-bottom:1px solid #D8DFE9;display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-weight:700;font-size:14px;">Prospectos en proceso <span style="color:#9a9ea8;font-weight:600;">· {{ activeVac.prospectos }}</span></div>
+            </div>
+            <sc-if value="{{ hasProspectos }}" hint-placeholder-val="{{ true }}">
+              <table style="width:100%;border-collapse:collapse;">
+                <thead>
+                  <tr style="background:#F3F6FA;border-bottom:1px solid #D8DFE9;">
+                    <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 20px;">Nombre</th>
+                    <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Fuente</th>
+                    <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Fecha</th>
+                    <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 20px;">Estatus</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <sc-for list="{{ prospectos }}" as="p" hint-placeholder-count="3">
+                    <tr style="border-bottom:1px solid #ECF0F6;">
+                      <td style="padding:13px 20px;">
+                        <div style="display:flex;align-items:center;gap:11px;">
+                          <div style="width:32px;height:32px;border-radius:8px;background:#E9DCCB;color:#8A5A2B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11.5px;flex:none;">{{ p.initials }}</div>
+                          <span style="font-weight:600;font-size:13.5px;color:#1F242E;">{{ p.nombre }}</span>
+                        </div>
+                      </td>
+                      <td style="padding:13px 16px;font-size:13px;color:#6b7280;">{{ p.fuente }}</td>
+                      <td style="padding:13px 16px;font-size:12.5px;color:#8a8f99;">{{ p.fecha }}</td>
+                      <td style="padding:13px 20px;"><span style="{{ p.statusStyle }}">{{ p.statusLabel }}</span></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </sc-if>
+            <sc-if value="{{ noProspectos }}" hint-placeholder-val="">
+              <div style="padding:48px 24px;text-align:center;color:#b0b6c3;">
+                <div style="font-size:32px;margin-bottom:10px;">👤</div>
+                <div style="font-size:14px;font-weight:600;color:#8a8f99;margin-bottom:4px;">Sin prospectos registrados</div>
+                <div style="font-size:12.5px;color:#b0b6c3;">El equipo de RH registrará candidatos conforme avance el proceso.</div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- TAB: SOLICITUD (solo RH/aprobador/admin) -->
+        <sc-if value="{{ isNotSolicitante }}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{ isTabSolicitud }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:18px;">
+          <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:22px 24px;">
+            <div style="font-weight:700;font-size:14px;margin-bottom:16px;color:#1F242E;">Datos de la solicitud</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;">
+              <sc-for list="{{ solicitudCampos }}" as="c" hint-placeholder-count="8">
+                <div>
+                  <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#a2a6b0;margin-bottom:4px;">{{ c.label }}</div>
+                  <div style="font-size:13.5px;color:#2b313c;font-weight:500;">{{ c.value }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:20px;padding-top:18px;border-top:1px solid #F2EFE9;">
+              <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#a2a6b0;margin-bottom:6px;">Justificación</div>
+              <div style="font-size:13.5px;color:#3a4250;line-height:1.55;">{{ activeVac.justificacion }}</div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:22px 24px;">
+            <div style="font-weight:700;font-size:14px;margin-bottom:16px;color:#1F242E;">Ruta de aprobación</div>
+            <div style="display:flex;flex-direction:column;">
+              <sc-for list="{{ aprobacionPasos }}" as="s" hint-placeholder-count="3">
+                <div style="display:flex;gap:13px;">
+                  <div style="display:flex;flex-direction:column;align-items:center;">
+                    <span style="{{ s.dotStyle }}"><span class="ico" style="font-size:13px;">{{ s.iconEl }}</span></span>
+                    <span style="{{ s.lineStyle }}"></span>
+                  </div>
+                  <div style="padding-bottom:18px;flex:1;">
+                    <div style="font-size:13px;font-weight:600;color:#2b313c;">{{ s.rol }}</div>
+                    <div style="font-size:12px;color:#8a8f99;">{{ s.persona }}</div>
+                    <div style="{{ s.tagStyle }}">{{ s.estado }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- TAB: PROSPECTOS -->
+        <sc-if value="{{ isTabProspectos }}" hint-placeholder-val="">
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:18px;">
+          <!-- list -->
+          <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;overflow:hidden;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid #D8DFE9;">
+              <div style="font-weight:700;font-size:14px;">Prospectos <span style="color:#9a9ea8;font-weight:600;">· {{ activeVac.prospectos }}</span></div>
+              <div onClick="{{ openRegistrarProspecto }}" style="display:flex;align-items:center;gap:5px;font-size:12.5px;color:#2F6BD6;font-weight:600;cursor:pointer;"><span class="ico">{{ ico_plus }}</span>Agregar</div>
+            </div>
+            <sc-for list="{{ prospectos }}" as="p" hint-placeholder-count="5">
+              <div onClick="{{ p.onClick }}" style="{{ p.rowStyle }}">
+                <div style="width:36px;height:36px;border-radius:9px;background:#E9DCCB;color:#8A5A2B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;flex:none;">{{ p.initials }}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:600;font-size:13.5px;color:#1F242E;">{{ p.nombre }}</div>
+                  <div style="font-size:11.5px;color:#9a9ea8;">{{ p.fuente }} · {{ p.fecha }}</div>
+                </div>
+                <span style="{{ p.statusStyle }}">{{ p.statusLabel }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <!-- detail -->
+          <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:20px 22px;align-self:start;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+              <div style="width:44px;height:44px;border-radius:10px;background:#E9DCCB;color:#8A5A2B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;">{{ selectedProspect.initials }}</div>
+              <div style="flex:1;">
+                <div style="font-weight:700;font-size:15px;color:#1F242E;">{{ selectedProspect.nombre }}</div>
+                <div class="mono" style="font-size:11.5px;color:#9a9ea8;">{{ selectedProspect.id }} · {{ selectedProspect.tel }}</div>
+              </div>
+            </div>
+            <div style="margin-bottom:16px;">
+              <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#a2a6b0;margin-bottom:6px;">Cambiar estatus</div>
+              <select value="{{ selectedProspect.estatus }}" onChange="{{ onProspectStatus }}" style="width:100%;border:1px solid #CDD5E2;border-radius:9px;padding:9px 11px;font-family:inherit;font-size:13px;color:#2b313c;background:#F3F6FA;cursor:pointer;outline:none;">
+                <sc-for list="{{ prospectStatusOptions }}" as="o" hint-placeholder-count="6">
+                  <option value="{{ o.value }}">{{ o.label }}</option>
+                </sc-for>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:16px;">
+              <div><div style="font-size:11px;color:#a2a6b0;text-transform:uppercase;letter-spacing:.04em;font-weight:600;margin-bottom:3px;">Experiencia</div><div style="font-size:13px;color:#2b313c;">{{ selectedProspect.exp }}</div></div>
+              <div><div style="font-size:11px;color:#a2a6b0;text-transform:uppercase;letter-spacing:.04em;font-weight:600;margin-bottom:3px;">Documentos</div><div style="font-size:13px;color:#2b313c;">{{ selectedProspect.docs }}</div></div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <div style="font-size:11px;color:#a2a6b0;text-transform:uppercase;letter-spacing:.04em;font-weight:600;margin-bottom:6px;">Observaciones</div>
+              <div style="font-size:13px;color:#3a4250;line-height:1.5;background:#F3F6FA;border:1px solid #D8DFE9;border-radius:9px;padding:11px 12px;min-height:54px;">{{ selectedProspect.nota }}</div>
+            </div>
+            <sc-if value="{{ selectedProspect.esFinalista }}" hint-placeholder-val="">
+              <div style="margin-top:8px;background:#E8F3EC;border:1px solid #c9e6d4;border-radius:9px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#1F7A4D;font-weight:600;"><span class="ico" style="font-size:15px;">{{ ico_award }}</span>Finalista seleccionado para esta vacante</div>
+            </sc-if>
+            <sc-if value="{{ selectedProspect.puedeFinalista }}" hint-placeholder-val="">
+              <div onClick="{{ marcarFinalista }}" style="margin-top:12px;text-align:center;border:1px dashed #c9b48e;color:#8A5A2B;font-weight:600;font-size:12.5px;padding:9px;border-radius:9px;cursor:pointer;" style-hover="background:#FBF6EE;">★ Marcar como finalista</div>
+            </sc-if>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- TAB: DOCUMENTOS -->
+        <sc-if value="{{ isTabDocumentos }}" hint-placeholder-val="">
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;overflow:hidden;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #D8DFE9;">
+            <div style="font-weight:700;font-size:14px;">Documentación del finalista <span style="color:#9a9ea8;font-weight:600;">· {{ docsAprob }} de {{ docsTotal }} aprobados</span></div>
+            <div style="font-size:12px;color:#9a9ea8;">Cargados por el prospecto en el portal</div>
+          </div>
+          <sc-for list="{{ documentos }}" as="d" hint-placeholder-count="6">
+            <div style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #ECF0F6;">
+              <span class="ico" style="font-size:20px;color:{{ d.iconColor }};">{{ d.iconEl }}</span>
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:600;font-size:13.5px;color:#1F242E;">{{ d.label }}</div>
+                <div style="font-size:11.5px;color:#9a9ea8;">{{ d.fecha }} {{ d.motivo }}</div>
+              </div>
+              <span style="{{ d.statusStyle }}">{{ d.statusLabel }}</span>
+              <sc-if value="{{ d.uploaded }}" hint-placeholder-val="">
+                <div style="display:flex;gap:7px;">
+                  <div title="Descargar" style="width:32px;height:32px;border-radius:8px;border:1px solid #CDD5E2;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#6b7280;"><span class="ico" style="font-size:15px;">{{ ico_download }}</span></div>
+                  <div onClick="{{ d.approve }}" style="background:#E8F3EC;color:#1F7A4D;font-weight:600;font-size:12px;padding:7px 11px;border-radius:8px;cursor:pointer;">Aprobar</div>
+                  <div onClick="{{ d.reject }}" style="background:#FBEBE9;color:#B23A30;font-weight:600;font-size:12px;padding:7px 11px;border-radius:8px;cursor:pointer;">Rechazar</div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:12px;background:#fff;border:1px solid #D8DFE9;border-radius:11px;padding:13px 16px;font-size:12.5px;color:#6b7280;display:flex;align-items:center;gap:9px;"><span class="ico" style="font-size:16px;color:#9a9ea8;">{{ ico_eye_off }}</span> El prospecto solo ve el <b>estado</b> y los comentarios de rechazo — nunca los documentos cargados.</div>
+        </sc-if>
+
+        <!-- TAB: CONTRATACION -->
+        <sc-if value="{{ isTabContratacion }}" hint-placeholder-val="">
+        <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:18px;">
+          <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:22px 24px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+              <div style="font-weight:700;font-size:14px;">Proceso de contratación</div>
+              <span style="font-size:12.5px;color:#9a9ea8;">{{ contratoCount }} de {{ contratoTotal }} completados</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <sc-for list="{{ contratoSteps }}" as="c" hint-placeholder-count="7">
+                <div onClick="{{ c.toggle }}" style="display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid #D8DFE9;border-radius:11px;cursor:pointer;" style-hover="border-color:#cdd6e6;background:#FAFBFE;">
+                  <span style="{{ c.numStyle }}"><span class="ico" style="font-size:15px;">{{ c.iconEl }}</span></span>
+                  <div style="flex:1;"><div style="font-weight:600;font-size:13.5px;color:#1F242E;">{{ c.label }}</div><div style="font-size:11.5px;color:#9a9ea8;">{{ c.desc }}</div></div>
+                  <sc-if value="{{ c.done }}" hint-placeholder-val=""><span class="ico" style="font-size:20px;color:#1F7A4D;">{{ c.checkEl }}</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:22px 24px;align-self:start;">
+            <div style="font-weight:700;font-size:14px;margin-bottom:14px;">Finalista</div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+              <div style="width:44px;height:44px;border-radius:10px;background:#E9DCCB;color:#8A5A2B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;">{{ contratoFinalistInitials }}</div>
+              <div><div style="font-weight:700;font-size:14px;">{{ contratoFinalistName }}</div><div class="mono" style="font-size:11.5px;color:#9a9ea8;">N° provisional: PROV-04822</div></div>
+            </div>
+            <div style="font-size:12.5px;color:#6b7280;line-height:1.6;">El contrato se genera con la <b>plantilla corporativa</b> y los datos de la vacante. Al marcar como cubierta, la vacante se cierra y los prospectos no seleccionados se conservan como historial reutilizable.</div>
+          </div>
+        </div>
+        </sc-if>
+        </sc-if><!-- /isNotSolicitante -->
+      </div>
+      </sc-if>
+
+      <!-- ===================== PLANTILLA ORGANIZACIONAL ===================== -->
+      <sc-if value="{{ isOrg }}" hint-placeholder-val="">
+      <div>
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:14px;padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;gap:16px;">
+          <div style="width:48px;height:48px;border-radius:12px;background:#E9DCCB;color:#8A5A2B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;">CD</div>
+          <div style="flex:1;"><div style="font-weight:800;font-size:18px;">{{ orgManager.nombre }}</div><div style="font-size:13px;color:#6b7280;">{{ orgManager.puesto }} · {{ orgManager.equipo }} posiciones a cargo</div></div>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#6b7280;background:#EDF1F7;border:1px solid #D5DCE8;padding:7px 12px;border-radius:9px;">Equipo de Sistemas</span>
+        </div>
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;overflow:hidden;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr style="background:#F3F6FA;border-bottom:1px solid #D8DFE9;">
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 20px;">Nombre</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Puesto</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Antigüedad / Nota</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Estatus</th>
+                <th style="text-align:right;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 20px;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ orgPagedPositions }}" as="p" hint-placeholder-count="5">
+                <tr style="border-bottom:1px solid #ECF0F6;">
+                  <td style="padding:12px 20px;">
+                    <div style="display:flex;align-items:center;gap:11px;">
+                      <div style="width:36px;height:36px;border-radius:9px;background:{{ p.avBg }};color:{{ p.avFg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;flex:none;">{{ p.initials }}</div>
+                      <span style="font-weight:600;font-size:13.5px;color:#1F242E;white-space:nowrap;">{{ p.ocupante }}</span>
+                    </div>
+                  </td>
+                  <td style="padding:12px 16px;font-size:13px;color:#3a4250;">{{ p.puesto }}</td>
+                  <td style="padding:12px 16px;font-size:12.5px;color:#8a8f99;">{{ p.nota }}</td>
+                  <td style="padding:12px 16px;"><span style="{{ p.statusStyle }}">{{ p.statusLabel }}</span></td>
+                  <td style="padding:12px 20px;text-align:right;">
+                    <sc-if value="{{ p.canReplace }}" hint-placeholder-val="">
+                      <div style="display:flex;gap:8px;justify-content:flex-end;">
+                        <div onClick="{{ p.requestReplace }}" style="background:#2F6BD6;color:#fff;font-weight:600;font-size:12px;padding:7px 12px;border-radius:7px;cursor:pointer;white-space:nowrap;">Solicitar reemplazo</div>
+                        <div style="border:1px solid #CDD5E2;color:#6b7280;font-weight:600;font-size:12px;padding:7px 12px;border-radius:7px;cursor:pointer;white-space:nowrap;">No reemplazar</div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ p.goVac }}" hint-placeholder-val="">
+                      <div onClick="{{ p.goVac }}" style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#2F6BD6;font-weight:600;cursor:pointer;">Ver vacante <span class="ico" style="font-size:14px;">{{ ico_arrow_right }}</span></div>
+                    </sc-if>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <!-- PAGINATION -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid #D8DFE9;background:#F3F6FA;">
+            <span style="font-size:12.5px;color:#8a8f99;">{{ orgPagLabel }}</span>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <div onClick="{{ orgPagPrev }}" style="{{ orgPagPrevStyle }}">‹</div>
+              <sc-for list="{{ orgPagPages }}" as="pg" hint-placeholder-count="3">
+                <div onClick="{{ pg.onClick }}" style="{{ pg.style }}">{{ pg.label }}</div>
+              </sc-for>
+              <div onClick="{{ orgPagNext }}" style="{{ orgPagNextStyle }}">›</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===================== MIS SOLICITUDES ===================== -->
+      <sc-if value="{{ isSolicitudes }}" hint-placeholder-val="">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div onClick="{{ openNuevaSolicitud }}" style="display:flex;align-items:center;gap:7px;background:#2F6BD6;color:#fff;font-weight:600;font-size:13px;padding:9px 15px;border-radius:9px;cursor:pointer;"><span class="ico" style="font-size:15px;">{{ ico_plus }}</span>Nueva solicitud</div>
+          <div style="display:flex;align-items:center;gap:6px;border:1px solid #D8DFE9;background:#fff;color:#3a4250;font-weight:600;font-size:13px;padding:9px 15px;border-radius:9px;cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:none;"><rect x="3" y="3" width="18" height="18" rx="2" fill="#1D6F42"/><path d="M8 8l2.5 4L8 16h2l1.5-2.5L13 16h2l-2.5-4L15 8h-2l-1.5 2.5L10 8H8z" fill="#fff"/></svg>Exportar</div>
+          <div style="flex:1;"></div>
+          <div style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #D8DFE9;border-radius:9px;padding:8px 12px;width:240px;">
+            <span class="ico" style="font-size:15px;color:#9a9ea8;">{{ ico_search }}</span>
+            <input placeholder="Buscar solicitud…" style="border:none;background:transparent;outline:none;font-family:inherit;font-size:13px;width:100%;color:#2b313c;" />
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;overflow:hidden;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr style="background:#F3F6FA;border-bottom:1px solid #D8DFE9;">
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 20px;">Folio</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Puesto</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Departamento</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Fecha</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Estatus</th>
+                <th style="text-align:right;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 20px;">Etapa / Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ solPagedItems }}" as="s" hint-placeholder-count="4">
+                <tr onClick="{{ s.rowClick }}" style="border-bottom:1px solid #ECF0F6;cursor:pointer;" style-hover="background:#F7F9FD;">
+                  <td style="padding:13px 20px;"><span class="mono" style="font-size:12px;color:#9a9ea8;">{{ s.id }}</span></td>
+                  <td style="padding:13px 16px;font-weight:600;font-size:13.5px;color:#1F242E;">{{ s.puesto }}</td>
+                  <td style="padding:13px 16px;font-size:13px;color:#3a4250;">{{ s.depto }}</td>
+                  <td style="padding:13px 16px;font-size:12.5px;color:#8a8f99;">{{ s.fecha }}</td>
+                  <td style="padding:13px 16px;"><span style="{{ s.statusStyle }}">{{ s.statusLabel }}</span></td>
+                  <td style="padding:11px 20px;text-align:right;">
+                    <div onClick="{{ s.goVac }}" style="{{ s.vacBtnStyle }}">
+                      <span class="ico" style="font-size:14px;">{{ ico_arrow_right }}</span>Ver vacante
+                    </div>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid #D8DFE9;background:#F3F6FA;">
+            <span style="font-size:12.5px;color:#8a9ea8;">{{ solPagLabel }}</span>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <div onClick="{{ solPagPrev }}" style="{{ solPagPrevStyle }}">‹</div>
+              <sc-for list="{{ solPagPages }}" as="pg" hint-placeholder-count="2">
+                <div onClick="{{ pg.onClick }}" style="{{ pg.style }}">{{ pg.label }}</div>
+              </sc-for>
+              <div onClick="{{ solPagNext }}" style="{{ solPagNextStyle }}">›</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===================== SEGUIMIENTO (SOLICITANTE) — ELIMINADO ===================== -->
+      <sc-if value="{{ false }}" hint-placeholder-val="">
+      <div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:22px;">
+          <sc-for list="{{ segVacs }}" as="v" hint-placeholder-count="3">
+            <div onClick="{{ v.onClick }}" style="background:#fff;border:1px solid #D8DFE9;border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;" style-hover="border-color:#cdd6e6;">
+              <span class="mono" style="font-size:11.5px;color:#9a9ea8;width:118px;flex:none;">{{ v.id }}</span>
+              <div style="font-weight:600;font-size:14px;width:230px;">{{ v.puesto }}</div>
+              <div style="flex:1;height:8px;background:#E8EDF5;border-radius:6px;overflow:hidden;"><div style="{{ v.barStyle }}"></div></div>
+              <span style="{{ v.statusStyle }}">{{ v.statusLabel }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:14px;padding:24px 26px;">
+          <div style="font-weight:700;font-size:15px;margin-bottom:4px;">VAC-2026-0142 · Programador Sr</div>
+          <div style="font-size:12.5px;color:#8a8f99;margin-bottom:20px;">Hitos del proceso — sin información de candidatos</div>
+          <div style="position:relative;display:flex;flex-direction:column;max-width:520px;">
+            <sc-for list="{{ segMilestones }}" as="m" hint-placeholder-count="7">
+              <div style="position:relative;display:flex;gap:14px;padding-bottom:20px;">
+                <span style="{{ m.lineStyle }}"></span>
+                <span style="{{ m.dotStyle }}"><span class="ico" style="font-size:15px;">{{ m.iconEl }}</span></span>
+                <div style="padding-top:4px;"><div style="{{ m.labelStyle }}">{{ m.label }}</div><div style="font-size:12px;color:#9a9ea8;">{{ m.date }} {{ m.detail }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===================== ASIGNAR RECURSOS — ELIMINADO ===================== -->
+      <sc-if value="{{ false }}" hint-placeholder-val="">
+      <div style="max-width:960px;margin:0 auto;">
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:14px;padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;gap:16px;">
+          <div style="width:48px;height:48px;border-radius:12px;background:#E9DCCB;color:#8A5A2B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;">LM</div>
+          <div style="flex:1;"><div style="font-weight:800;font-size:17px;">{{ recFinalist.nombre }}</div><div style="font-size:13px;color:#6b7280;">{{ recFinalist.puesto }} · Ingreso {{ recFinalist.ingreso }}</div></div>
+          <div style="text-align:right;"><div class="mono" style="font-size:12px;color:#2F6BD6;">{{ recFinalist.numero }}</div><div style="font-size:11px;color:#9a9ea8;">N° provisional</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:20px 22px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div style="font-weight:700;font-size:14px;">Recursos a entregar al ingreso</div>
+            <span style="font-size:12.5px;color:#9a9ea8;">{{ recDone }} de {{ recTotal }} listos</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <sc-for list="{{ recursos }}" as="r" hint-placeholder-count="6">
+              <div onClick="{{ r.toggle }}" style="{{ r.rowStyle }}">
+                <span class="ico" style="font-size:19px;color:#6b7280;">{{ r.iconEl }}</span>
+                <div style="flex:1;"><div style="font-weight:600;font-size:13px;color:#1F242E;">{{ r.label }}</div><div style="font-size:11px;color:#9a9ea8;">Responsable: {{ r.resp }}</div></div>
+                <span style="{{ r.checkStyle }}"><span class="ico" style="font-size:14px;">{{ r.checkEl }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===================== APROBACIONES ===================== -->
+      <sc-if value="{{ isAprobaciones }}" hint-placeholder-val="">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <!-- toolbar -->
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="display:flex;align-items:center;gap:6px;border:1px solid #D8DFE9;background:#fff;color:#3a4250;font-weight:600;font-size:13px;padding:9px 15px;border-radius:9px;cursor:pointer;flex:none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:none;"><rect x="3" y="3" width="18" height="18" rx="2" fill="#1D6F42"/><path d="M8 8l2.5 4L8 16h2l1.5-2.5L13 16h2l-2.5-4L15 8h-2l-1.5 2.5L10 8H8z" fill="#fff"/></svg>Exportar</div>
+          <div style="flex:1;"></div>
+          <div style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #D8DFE9;border-radius:9px;padding:8px 12px;width:240px;">
+            <span class="ico" style="font-size:15px;color:#9a9ea8;">{{ ico_search }}</span>
+            <input value="{{ aprovSearch }}" onInput="{{ onAprovSearch }}" placeholder="Buscar solicitud, puesto…" style="border:none;background:transparent;outline:none;font-family:inherit;font-size:13px;width:100%;color:#2b313c;" />
+          </div>
+          {{ datePickerEl }}
+        </div>
+        <!-- tabla -->
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;overflow:hidden;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr style="background:#F3F6FA;border-bottom:1px solid #D8DFE9;">
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 20px;">Folio</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Puesto</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Departamento</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Solicitante</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Sueldo</th>
+                <th style="text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 16px;">Estatus</th>
+                <th style="text-align:right;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7692;padding:11px 20px;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ aprovPagedItems }}" as="a" hint-placeholder-count="3">
+                <tr style="border-bottom:1px solid #ECF0F6;">
+                  <td style="padding:13px 20px;"><span class="mono" style="font-size:12px;color:#9a9ea8;">{{ a.id }}</span></td>
+                  <td style="padding:13px 16px;">
+                    <div style="font-weight:600;font-size:13.5px;color:#1F242E;">{{ a.puesto }}</div>
+                    <div style="font-size:11.5px;color:#9a9ea8;margin-top:2px;">{{ a.tipo }} · {{ a.fecha }}</div>
+                  </td>
+                  <td style="padding:13px 16px;font-size:13px;color:#3a4250;">{{ a.depto }}</td>
+                  <td style="padding:13px 16px;font-size:13px;color:#3a4250;">{{ a.solicitante }}</td>
+                  <td style="padding:13px 16px;font-size:13px;color:#3a4250;">{{ a.sueldo }}</td>
+                  <td style="padding:13px 16px;">
+                    <sc-if value="{{ a.espera }}" hint-placeholder-val="">
+                      <span style="font-size:12px;color:#9a6b12;background:#FBF1DD;border-radius:7px;padding:4px 9px;font-weight:600;">{{ a.etapa }}</span>
+                    </sc-if>
+                    <sc-if value="{{ a.pendiente }}" hint-placeholder-val="">
+                      <span style="font-size:12px;color:#1F7A4D;background:#E8F3EC;border-radius:7px;padding:4px 9px;font-weight:600;">Pendiente tu aprobación</span>
+                    </sc-if>
+                  </td>
+                  <td style="padding:13px 20px;text-align:right;">
+                    <sc-if value="{{ a.resolved }}" hint-placeholder-val="">
+                      <span style="{{ a.resolvedStyle }}">{{ a.resolvedLabel }}</span>
+                    </sc-if>
+                    <sc-if value="{{ a.canAct }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:flex;gap:8px;justify-content:flex-end;">
+                        <div onClick="{{ a.approve }}" style="background:#2F8F5B;color:#fff;font-weight:600;font-size:12px;padding:7px 12px;border-radius:7px;cursor:pointer;">Aprobar</div>
+                        <div onClick="{{ a.reject }}" style="background:#fff;border:1px solid #CDD5E2;color:#B23A30;font-weight:600;font-size:12px;padding:7px 12px;border-radius:7px;cursor:pointer;">Rechazar</div>
+                      </div>
+                    </sc-if>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid #D8DFE9;background:#F3F6FA;">
+            <span style="font-size:12.5px;color:#8a9ea8;">{{ aprovPagLabel }}</span>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <div onClick="{{ aprovPagPrev }}" style="{{ aprovPagPrevStyle }}">‹</div>
+              <sc-for list="{{ aprovPagPages }}" as="pg" hint-placeholder-count="1">
+                <div onClick="{{ pg.onClick }}" style="{{ pg.style }}">{{ pg.label }}</div>
+              </sc-for>
+              <div onClick="{{ aprovPagNext }}" style="{{ aprovPagNextStyle }}">›</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===================== CONTRATACIÓN (GLOBAL) ===================== -->
+      <sc-if value="{{ isContratacionView }}" hint-placeholder-val="">
+      <div>
+        <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;overflow:hidden;">
+          <div style="display:grid;grid-template-columns:130px 1.4fr 1fr 1fr 150px;gap:12px;padding:12px 20px;background:#F3F6FA;border-bottom:1px solid #D8DFE9;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9a9ea8;">
+            <div>Folio</div><div>Puesto</div><div>Departamento</div><div>Finalista</div><div>Estatus</div>
+          </div>
+          <sc-for list="{{ contratacionList }}" as="v" hint-placeholder-count="2">
+            <div onClick="{{ v.onClick }}" style="display:grid;grid-template-columns:130px 1.4fr 1fr 1fr 150px;gap:12px;padding:15px 20px;border-bottom:1px solid #ECF0F6;align-items:center;cursor:pointer;" style-hover="background:#FAFBFE;">
+              <span class="mono" style="font-size:12px;color:#2F6BD6;">{{ v.id }}</span>
+              <span style="font-weight:600;font-size:13.5px;">{{ v.puesto }}</span>
+              <span style="font-size:13px;color:#6b7280;display:flex;align-items:center;gap:7px;"><span class="ico" style="font-size:15px;color:#9a9ea8;">{{ v.iconEl }}</span>{{ v.depto }}</span>
+              <span style="font-size:13px;color:#1F242E;font-weight:500;">{{ v.finalista }}</span>
+              <span style="{{ v.statusStyle }}">{{ v.statusLabel }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===================== CONFIG (CADENAS DE APROBACIÓN) ===================== -->
+      <sc-if value="{{ isConfig }}" hint-placeholder-val="">
+      <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
+        <sc-for list="{{ configChains }}" as="c" hint-placeholder-count="4">
+          <div style="background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:18px 22px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><span class="ico" style="font-size:18px;color:#2F6BD6;">{{ c.iconEl }}</span><div style="font-weight:700;font-size:14.5px;">{{ c.depto }}</div></div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <sc-for list="{{ c.cadena }}" as="paso" hint-placeholder-count="3">
+                <span style="background:#EDF1F7;border:1px solid #D5DCE8;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:500;color:#3a4250;">{{ paso }}</span>
+                <span class="ico" style="font-size:14px;color:#cdd0d6;">{{ ico_chevron_right }}</span>
+              </sc-for>
+              <span style="border:1px dashed #cdd0d6;color:#9a9ea8;border-radius:8px;padding:8px 11px;font-size:12px;cursor:pointer;">+ Agregar nivel</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isParams }}" hint-placeholder-val="">
+        <div style="max-width:900px;margin:40px auto;background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:48px;text-align:center;color:#9a9ea8;">Catálogos y parámetros generales del sistema</div>
+      </sc-if>
+      <sc-if value="{{ isUsuarios }}" hint-placeholder-val="">
+        <div style="max-width:900px;margin:40px auto;background:#fff;border:1px solid #D8DFE9;border-radius:13px;padding:48px;text-align:center;color:#9a9ea8;">Administración de usuarios, roles y permisos</div>
+      </sc-if>
+
+    </main>
+  </div>
+
+  <!-- MODAL ROOT (appended later) -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:rgba(25,30,40,0.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:30px;">
+      <div onClick="{{ stop }}" style="background:#fff;border-radius:15px;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,0.25);">
+        <div style="padding:20px 24px;border-bottom:1px solid #D8DFE9;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;border-radius:15px 15px 0 0;">
+          <div style="font-weight:700;font-size:16px;">{{ modalTitle }}</div>
+          <span onClick="{{ closeModal }}" style="font-size:17px;color:#9a9ea8;cursor:pointer;line-height:1;">✕</span>
+        </div>
+        <div style="padding:8px 24px 24px;">{{ modalBody }}</div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    role: 'rh',
+    view: 'dashboard',
+    vacancyId: 'VAC-2026-0142',
+    tab: 'solicitud',
+    prospectId: 'P-2210',
+    search: '',
+    statusFilter: 'todas',
+    deptFilter: 'todos',
+    prospectEdits: {},
+    finalistOverride: {},
+    resources: {},
+    approvalsResolved: {},
+    docStatus: {},
+    contratoDone: {},
+    orgPage: 1,
+    solPage: 1,
+    aprovPage: 1,
+    aprovSearch: '',
+    aprovDateFrom: '',
+    aprovDateTo: '',
+    modal: null,
+  };
+
+  users = {
+    solicitante: { name: 'Mónica Reyes', initials: 'MR' },
+    aprobador: { name: 'Carlos Domínguez', initials: 'CD' },
+    rh: { name: 'Paola Cárdenas', initials: 'PC' },
+    admin: { name: 'Admin Sistema', initials: 'AS' },
+  };
+  roleLabels = { solicitante: 'Solicitante', aprobador: 'Aprobador', rh: 'Recursos Humanos', admin: 'Administrador' };
+
+  deptIcons = { 'Sistemas':'desktop_windows', 'Compras':'shopping_cart', 'Finanzas':'trending_up', 'Operaciones':'settings', 'Recursos Humanos':'groups' };
+
+  vacancies = [
+    { id:'VAC-2026-0155', puesto:'Soporte Técnico N1', depto:'Sistemas', tipo:'Nueva posición', estatus:'pendiente', prospectos:0, dias:1, solicitante:'Mónica Reyes', apertura:'14 jun 2026', sueldo:'$14,000', justificacion:'Incremento sostenido de tickets de soporte (+38% trimestral) que excede la capacidad del equipo actual de mesa de ayuda.' },
+    { id:'VAC-2026-0151', puesto:'Contador Jr', depto:'Finanzas', tipo:'Nueva posición', estatus:'aprobada', prospectos:0, dias:2, solicitante:'Raúl Estrada', apertura:'13 jun 2026', sueldo:'$18,500', justificacion:'Apertura de nueva razón social que requiere apoyo contable dedicado para conciliaciones y cuentas por pagar.' },
+    { id:'VAC-2026-0142', puesto:'Programador Sr', depto:'Sistemas', tipo:'Reemplazo', estatus:'prospectos', prospectos:6, dias:9, solicitante:'Carlos Domínguez', apertura:'06 jun 2026', sueldo:'$48,000', justificacion:'Reemplazo por baja voluntaria de Ana López (Programador Sr). Se requiere perfil con experiencia en React, Node.js y arquitectura de microservicios para continuar el proyecto ERP.' },
+    { id:'VAC-2026-0138', puesto:'Analista de Compras', depto:'Compras', tipo:'Reemplazo', estatus:'entrevistas', prospectos:7, dias:16, solicitante:'Verónica Lugo', apertura:'30 may 2026', sueldo:'$26,000', justificacion:'Reemplazo por promoción interna. Perfil con experiencia en negociación con proveedores y manejo de SAP MM.' },
+    { id:'VAC-2026-0129', puesto:'Supervisor de Operaciones', depto:'Operaciones', tipo:'Nueva posición', estatus:'finalista', prospectos:9, dias:23, solicitante:'Hugo Ramírez', apertura:'23 may 2026', sueldo:'$32,000', justificacion:'Nueva línea de producción requiere supervisión de turno vespertino.' },
+    { id:'VAC-2026-0118', puesto:'Administrador de Base de Datos', depto:'Sistemas', tipo:'Reemplazo', estatus:'contratacion', prospectos:6, dias:31, solicitante:'Carlos Domínguez', apertura:'15 may 2026', sueldo:'$42,000', justificacion:'Reemplazo de DBA por baja. Crítico para continuidad operativa de la base productiva.' },
+    { id:'VAC-2026-0102', puesto:'Auxiliar Contable', depto:'Finanzas', tipo:'Nueva posición', estatus:'cubierta', prospectos:8, dias:42, solicitante:'Raúl Estrada', apertura:'04 may 2026', sueldo:'$15,500', justificacion:'Carga de trabajo en cierre mensual.' },
+    { id:'VAC-2026-0098', puesto:'Comprador', depto:'Compras', tipo:'Nueva posición', estatus:'rechazada', prospectos:0, dias:5, solicitante:'Verónica Lugo', apertura:'28 may 2026', sueldo:'$22,000', justificacion:'Solicitud rechazada por Dirección: presupuesto no autorizado para nuevas posiciones en Q2.' },
+  ];
+
+  prospectsByVac = {
+    'VAC-2026-0142': [
+      { id:'P-2210', nombre:'Andrés Villaseñor', fuente:'Referido interno', estatus:'finalista', fecha:'12 jun', tel:'55 2841 0093', exp:'7 años · React / Node', docs:'3 de 5 validados', nota:'Excelente entrevista técnica. Cumple el perfil completo. Propuesta económica enviada, en espera de respuesta.' },
+      { id:'P-2208', nombre:'Mariana Cortés', fuente:'LinkedIn', estatus:'entrevista', fecha:'11 jun', tel:'55 1190 7720', exp:'5 años · Java / Spring', docs:'1 de 5 validados', nota:'Segunda entrevista técnica agendada para el 16 jun con el líder de arquitectura.' },
+      { id:'P-2205', nombre:'Rodrigo Pineda', fuente:'Bolsa universitaria', estatus:'contactado', fecha:'10 jun', tel:'55 4402 8851', exp:'6 años · .NET', docs:'0 de 5 validados', nota:'Pendiente confirmar disponibilidad y expectativa salarial.' },
+      { id:'P-2201', nombre:'Sofía Herrera', fuente:'Referido interno', estatus:'nocontesta', fecha:'09 jun', tel:'55 8830 1147', exp:'4 años · Frontend', docs:'0 de 5 validados', nota:'Dos intentos de llamada sin respuesta. Se envió correo de seguimiento.' },
+      { id:'P-2199', nombre:'Luis Gallardo', fuente:'Indeed', estatus:'rechazado', fecha:'08 jun', tel:'55 6621 9035', exp:'3 años · PHP', docs:'0 de 5 validados', nota:'No cumple con la experiencia mínima requerida en arquitectura de microservicios.' },
+      { id:'P-2197', nombre:'Diana Ramírez', fuente:'LinkedIn', estatus:'registrado', fecha:'08 jun', tel:'55 7714 2208', exp:'5 años · Fullstack', docs:'0 de 5 validados', nota:'' },
+    ],
+  };
+
+  vacStatusMeta(s){
+    const m = {
+      pendiente:{ label:'Pendiente de aprobación', fg:'#9A6B12', bg:'#FBF1DD' },
+      aprobada:{ label:'Aprobada', fg:'#2C5FD6', bg:'#E9F0FC' },
+      prospectos:{ label:'Registrando prospectos', fg:'#2C5FD6', bg:'#E9F0FC' },
+      entrevistas:{ label:'Entrevistas en proceso', fg:'#6B4FCC', bg:'#EEE9FB' },
+      finalista:{ label:'Finalista seleccionado', fg:'#8A5A2B', bg:'#F6ECDD' },
+      contratacion:{ label:'En contratación', fg:'#1F7A4D', bg:'#E8F3EC' },
+      cubierta:{ label:'Cubierta', fg:'#6E7480', bg:'#F0EFEB' },
+      rechazada:{ label:'Rechazada', fg:'#B23A30', bg:'#FBEBE9' },
+      cancelada:{ label:'Cancelada', fg:'#6E7480', bg:'#F0EFEB' },
+    };
+    return m[s] || m.cubierta;
+  }
+  prosStatusMeta(s){
+    const m = {
+      registrado:{ label:'Registrado', fg:'#6E7480', bg:'#F0EFEB' },
+      contactado:{ label:'Contactado', fg:'#2C5FD6', bg:'#E9F0FC' },
+      entrevista:{ label:'Entrevista', fg:'#6B4FCC', bg:'#EEE9FB' },
+      nocontesta:{ label:'No contesta', fg:'#9A6B12', bg:'#FBF1DD' },
+      rechazado:{ label:'Rechazado', fg:'#B23A30', bg:'#FBEBE9' },
+      finalista:{ label:'Finalista', fg:'#1F7A4D', bg:'#E8F3EC' },
+    };
+    return m[s] || m.registrado;
+  }
+  badge(meta, extra){ return `display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px;color:${meta.fg};background:${meta.bg};${extra||''}`; }
+  initials(n){ return n.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+
+  L(m){ const map={home:'home',account_tree:'network',note_add:'file-plus',route:'route',inventory_2:'package',verified:'badge-check',tune:'sliders-horizontal',inbox:'inbox',work:'briefcase',description:'file-text',schema:'workflow',desktop_windows:'monitor',shopping_cart:'shopping-cart',trending_up:'trending-up',settings:'settings',groups:'users',search:'search',notifications:'bell',account_circle:'circle-user',person_add:'user-plus',person:'user',arrow_forward:'arrow-right',arrow_back:'arrow-left',filter_alt:'filter',add:'plus',apartment:'building-2',calendar_today:'calendar',schedule:'clock',print:'printer',hourglass_top:'hourglass',check_circle:'circle-check',upload_file:'upload',cancel:'circle-x',check:'check',radio_button_unchecked:'circle',workspace_premium:'award',star:'star',timer:'timer',block:'ban'}; return map[m]||m; }
+  icon(kebab){ const Lk=window.lucide; if(!Lk||!Lk.icons||!kebab) return null; const p=kebab.split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(''); const node=Lk.icons[p]; if(!node) return null; const kids=node.map((c,i)=>React.createElement(c[0],{key:i,...c[1]})); return React.createElement('svg',{width:'1em',height:'1em',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round',style:{display:'block',flex:'none'}},kids); }
+  componentDidMount(){ if(!(window.lucide&&window.lucide.icons)){ this._iv=setInterval(()=>{ if(window.lucide&&window.lucide.icons){ clearInterval(this._iv); this.forceUpdate(); } },100); } }
+  componentWillUnmount(){ if(this._iv) clearInterval(this._iv); }
+
+  go(view){ this.setState({ view, modal:null }); }
+
+  dateRangePicker() {
+    const st = this.state;
+    const open = st.calOpen;
+    const dateFrom = st.aprovDateFrom || '';
+    const dateTo = st.aprovDateTo || '';
+    const hover = st.calHover || '';
+    const fmt = (d) => d ? new Date(d+'T12:00').toLocaleDateString('es-MX',{day:'numeric',month:'short'}) : '';
+    const display = dateFrom ? (dateTo ? `${fmt(dateFrom)}  —  ${fmt(dateTo)}` : `${fmt(dateFrom)}  —  …`) : 'Rango de fechas';
+    const now = new Date();
+    const vmRaw = st.calViewMonth || `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+    const [vy,vm] = vmRaw.split('-').map(Number);
+    const monthName = new Date(vy, vm-1, 1).toLocaleDateString('es-MX',{month:'long',year:'numeric'});
+    const firstDay = new Date(vy, vm-1, 1).getDay();
+    const daysInMonth = new Date(vy, vm, 0).getDate();
+    const toKey = (d) => `${vy}-${String(vm).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const rangeStart = dateFrom && dateTo ? (dateFrom<dateTo?dateFrom:dateTo) : dateFrom;
+    const rangeEnd = dateFrom && dateTo ? (dateFrom<dateTo?dateTo:dateFrom) : hover;
+    const onDay = (key) => {
+      if (!dateFrom || (dateFrom && dateTo)) {
+        this.setState({aprovDateFrom:key, aprovDateTo:'', calHover:'', aprovPage:1});
+      } else {
+        const f = dateFrom<key?dateFrom:key, t = dateFrom<key?key:dateFrom;
+        this.setState({aprovDateFrom:f, aprovDateTo:t, calHover:'', calOpen:false, aprovPage:1});
+      }
+    };
+    const ce = React.createElement;
+    const cells = [];
+    for(let i=0;i<firstDay;i++) cells.push(ce('div',{key:'e'+i}));
+    for(let d=1;d<=daysInMonth;d++){
+      const key=toKey(d), sel=key===dateFrom||key===dateTo;
+      const inR = rangeStart&&rangeEnd&&key>rangeStart&&key<rangeEnd;
+      cells.push(ce('div',{key,onClick:()=>onDay(key),onMouseEnter:()=>{if(dateFrom&&!dateTo)this.setState({calHover:key});},
+        style:{width:'32px',height:'32px',display:'flex',alignItems:'center',justifyContent:'center',
+          fontSize:'13px',cursor:'pointer',borderRadius:'7px',userSelect:'none',
+          background:sel?'#2F6BD6':inR?'#E9F0FC':'transparent',
+          color:sel?'#fff':inR?'#2F6BD6':'#1F242E',fontWeight:sel?'700':'400'}},d));
+    }
+    const hdrs=['Do','Lu','Ma','Mi','Ju','Vi','Sá'].map(d=>ce('div',{key:d,style:{width:'32px',height:'26px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'10.5px',fontWeight:'600',color:'#b0b6c3'}},d));
+    const prevMo=()=>{const nd=new Date(vy,vm-2,1);this.setState({calViewMonth:`${nd.getFullYear()}-${String(nd.getMonth()+1).padStart(2,'0')}`});};
+    const nextMo=()=>{const nd=new Date(vy,vm,1);this.setState({calViewMonth:`${nd.getFullYear()}-${String(nd.getMonth()+1).padStart(2,'0')}`});};
+    const btnStyle={width:'28px',height:'28px',borderRadius:'7px',border:'1px solid #D8DFE9',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',fontSize:'15px',color:'#6b7280'};
+    return ce('div',{style:{position:'relative'}},
+      ce('div',{onClick:()=>this.setState({calOpen:!open}),style:{display:'flex',alignItems:'center',gap:'8px',background:'#fff',border:`1px solid ${open?'#2F6BD6':'#D8DFE9'}`,borderRadius:'9px',padding:'8px 14px',cursor:'pointer',minWidth:'230px',fontSize:'13px',color:dateFrom?'#1F242E':'#9a9ea8',whiteSpace:'nowrap'}},
+        ce('span',{className:'ico',style:{fontSize:'15px',color:'#9a9ea8'}},'calendar_month'), display),
+      open && ce('div',{style:{position:'absolute',top:'calc(100% + 6px)',right:0,zIndex:200,background:'#fff',border:'1px solid #D8DFE9',borderRadius:'13px',boxShadow:'0 8px 32px rgba(20,30,60,0.14)',padding:'16px 18px',minWidth:'280px'}},
+        ce('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'12px'}},
+          ce('div',{onClick:prevMo,style:btnStyle},'‹'),
+          ce('span',{style:{fontSize:'13.5px',fontWeight:'700',color:'#1F242E',textTransform:'capitalize'}},monthName),
+          ce('div',{onClick:nextMo,style:btnStyle},'›')),
+        ce('div',{style:{display:'grid',gridTemplateColumns:'repeat(7,32px)',gap:'1px',marginBottom:'4px'}}, ...hdrs),
+        ce('div',{style:{display:'grid',gridTemplateColumns:'repeat(7,32px)',gap:'1px'}}, ...cells),
+        dateFrom && ce('div',{style:{marginTop:'12px',paddingTop:'12px',borderTop:'1px solid #ECF0F6',display:'flex',justifyContent:'space-between',alignItems:'center'}},
+          ce('span',{style:{fontSize:'12px',color:'#8a8f99'}}, dateFrom&&dateTo?`${fmt(dateFrom)} — ${fmt(dateTo)}`:`Desde ${fmt(dateFrom)}`),
+          ce('div',{onClick:()=>this.setState({aprovDateFrom:'',aprovDateTo:'',calHover:'',calOpen:false,aprovPage:1}),style:{fontSize:'12px',color:'#B23A30',cursor:'pointer',fontWeight:'600'}},'Limpiar'))
+      )
+    );
+  }
+  openVac(id){ this.setState({ view:'vacante', vacancyId:id, tab:'solicitud', prospectId:(this.prospectsByVac[id]||[{}])[0].id }); }
+
+  getProspects(){
+    const list = (this.prospectsByVac[this.state.vacancyId] || []).map(p=>{
+      const est = this.state.prospectEdits[p.id] || p.estatus;
+      return { ...p, estatus: est };
+    });
+    const fin = this.state.finalistOverride[this.state.vacancyId];
+    if(fin) list.forEach(p=>{ p.estatus = p.id===fin ? 'finalista' : (p.estatus==='finalista'?'entrevista':p.estatus); });
+    return list;
+  }
+
+  renderVals(){
+    const st = this.state;
+    const u = this.users[st.role];
+    const roleLabel = this.roleLabels[st.role];
+
+    // ---- roles switcher ----
+    const roleDefs = [
+      { id:'solicitante', short:'Solicitante', icon:'account_circle' },
+      { id:'aprobador', short:'Aprobador', icon:'verified' },
+      { id:'rh', short:'RH', icon:'groups' },
+      { id:'admin', short:'Admin', icon:'tune' },
+    ];
+    const roles = roleDefs.map(r=>({
+      label:this.roleLabels[r.id], short:r.short, iconEl:this.icon(this.L(r.icon)),
+      onClick:()=>{ const v = r.id==='solicitante'?'dashboard':(r.id==='aprobador'?'aprobaciones':(r.id==='admin'?'config':'dashboard')); this.setState({ role:r.id, view:v, modal:null }); },
+      style:`display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;${st.role===r.id?'background:#fff;color:#1F242E;box-shadow:0 1px 2px rgba(0,0,0,0.08);':'color:#8a8f99;'}`,
+    }));
+
+    // ---- nav per role ----
+    const navDefs = {
+      solicitante:[ ['dashboard','Inicio','home'],['org','Plantilla organizacional','account_tree'],['solicitudes','Mis solicitudes','note_add'] ],
+      aprobador:[ ['aprobaciones','Aprobaciones','verified'] ],
+      rh:[ ['dashboard','Inicio','home'],['bandeja','Bandeja de vacantes','inbox'],['vacante','Detalle de vacante','work'],['contratacion','Contratación','description'] ],
+      admin:[ ['dashboard','Inicio','home'],['config','Cadenas de aprobación','schema'],['params','Parámetros','tune'],['usuarios','Usuarios y roles','groups'] ],
+    };
+    const badges = { aprobaciones: st.role==='aprobador'?'2':null, bandeja:'6' };
+    const navItems = navDefs[st.role].map(([id,label,icon])=>{
+      const active = st.view===id;
+      const badge = badges[id]||null;
+      return {
+        label, iconEl:this.icon(this.L(icon)), badge,
+        onClick:()=>this.go(id),
+        style:`display:flex;align-items:center;gap:11px;padding:9px 13px;border-radius:9px;cursor:pointer;font-weight:500;font-size:13.5px;position:relative;${active?'background:rgba(255,255,255,0.09);color:#fff;':'color:#9aa3b2;'}`,
+        barStyle:`position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:${active?'#2F6BD6':'transparent'};`,
+        badgeStyle:`background:#C9453B;color:#fff;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:10px;`,
+      };
+    });
+
+    // ---- titles ----
+    const titles = {
+      dashboard:['Inicio','Resumen del proceso de reclutamiento'],
+      org:['Plantilla organizacional','Estructura de tu equipo y posiciones'],
+      solicitudes:['Mis solicitudes','Solicitudes de personal que has generado'],
+
+      aprobaciones:['Aprobaciones','Solicitudes pendientes de tu autorización'],
+      bandeja:['Bandeja de vacantes','Todas las vacantes activas de la empresa'],
+      vacante:['Detalle de vacante',''],
+      contratacion:['Contratación','Finalistas listos para formalizar ingreso'],
+      config:['Cadenas de aprobación','Configura los flujos de autorización'],
+      params:['Parámetros del sistema','Catálogos y configuración general'],
+      usuarios:['Usuarios y roles','Administración de accesos'],
+    };
+    const t = titles[st.view] || ['',''];
+
+    // ---- KPIs ----
+    const iw = (c,bg)=>`width:30px;height:30px;border-radius:8px;background:${bg};color:${c};display:flex;align-items:center;justify-content:center;`;
+    const kpis = [
+      { value:'6', label:'Vacantes activas', iconClass:'inbox', iconWrap:iw('#2C5FD6','#E9F0FC'), delta:'+2', deltaStyle:'font-size:11.5px;font-weight:600;color:#2C5FD6;' },
+      { value:'2', label:'Pendientes de aprobación', iconClass:'hourglass_top', iconWrap:iw('#9A6B12','#FBF1DD'), delta:'', deltaStyle:'' },
+      { value:'1', label:'En contratación', iconClass:'description', iconWrap:iw('#1F7A4D','#E8F3EC'), delta:'', deltaStyle:'' },
+      { value:'3', label:'Cubiertas este mes', iconClass:'check_circle', iconWrap:iw('#1F7A4D','#E8F3EC'), delta:'+1', deltaStyle:'font-size:11.5px;font-weight:600;color:#1F7A4D;' },
+      { value:'21d', label:'Tiempo prom. de cobertura', iconClass:'timer', iconWrap:iw('#8A5A2B','#F6ECDD'), delta:'-3d', deltaStyle:'font-size:11.5px;font-weight:600;color:#1F7A4D;' },
+    ];
+    kpis.forEach(k=>k.iconEl=this.icon(this.L(k.iconClass)));
+
+    // ---- pipeline ----
+    const stages = [
+      ['pendiente','Pendiente de aprobación',2,'#D9A441'],
+      ['aprobada','Aprobada / sin iniciar',1,'#2F6BD6'],
+      ['prospectos','Registrando prospectos',1,'#2F6BD6'],
+      ['entrevistas','Entrevistas en proceso',1,'#6B4FCC'],
+      ['finalista','Finalista seleccionado',1,'#C8932F'],
+      ['contratacion','En contratación',1,'#2F8F5B'],
+    ];
+    const maxc = 2;
+    const pipeline = stages.map(([id,label,count,color])=>({
+      label, count, dot:`width:9px;height:9px;border-radius:50%;background:${color};flex:none;`,
+      barStyle:`height:100%;width:${Math.max(8,(count/maxc)*100)}%;background:${color};border-radius:6px;`,
+      onClick:()=>this.setState({ role:'rh', view:'bandeja', statusFilter:'todas' }),
+    }));
+
+    // ---- activity ----
+    const aw=(c,bg)=>`width:26px;height:26px;border-radius:7px;background:${bg};color:${c};display:flex;align-items:center;justify-content:center;flex:none;`;
+    const activity = [
+      { iconClass:'person_add', iconWrap:aw('#2C5FD6','#E9F0FC'), text:'Diana Ramírez registrada en VAC-2026-0142', meta:'RH · hace 2 h' },
+      { iconClass:'star', iconWrap:aw('#8A5A2B','#F6ECDD'), text:'Andrés Villaseñor marcado como finalista', meta:'VAC-2026-0142 · hace 5 h' },
+      { iconClass:'verified', iconWrap:aw('#1F7A4D','#E8F3EC'), text:'Solicitud SOL-2026-0226 aprobada por Dirección', meta:'Ayer 17:40' },
+      { iconClass:'upload_file', iconWrap:aw('#6B4FCC','#EEE9FB'), text:'Jorge Salinas subió 2 documentos', meta:'VAC-2026-0118 · ayer' },
+      { iconClass:'cancel', iconWrap:aw('#B23A30','#FBEBE9'), text:'Solicitud SOL-2026-0220 rechazada', meta:'Hace 3 días' },
+    ];
+    activity.forEach(a=>a.iconEl=this.icon(this.L(a.iconClass)));
+
+    // ---- attention queue ----
+    const attention = this.vacancies.filter(v=>['pendiente','prospectos','finalista'].includes(v.estatus)).slice(0,3).map(v=>{
+      const meta = this.vacStatusMeta(v.estatus);
+      const cta = { pendiente:'Esperando aprobación', prospectos:'Registrar prospectos', finalista:'Iniciar contratación' }[v.estatus] || 'Revisar';
+      return { id:v.id, puesto:v.puesto, depto:v.depto, statusLabel:meta.label, statusStyle:this.badge(meta), cta, onClick:()=>this.openVac(v.id) };
+    });
+
+    // ---- bandeja ----
+    const counts = { todas:this.vacancies.length };
+    ['pendiente','prospectos','entrevistas','finalista','contratacion'].forEach(s=>counts[s]=this.vacancies.filter(v=>v.estatus===s).length);
+    const filterDefs = [['todas','Todas'],['pendiente','Pendientes'],['prospectos','Prospectos'],['entrevistas','Entrevistas'],['finalista','Finalistas'],['contratacion','Contratación']];
+    const statusFilters = filterDefs.map(([id,label])=>({
+      label, count: id==='todas'?counts.todas:(counts[id]||0),
+      onClick:()=>this.setState({ statusFilter:id }),
+      style:`padding:7px 13px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;gap:5px;${st.statusFilter===id?'background:#1E2532;color:#fff;':'color:#6b7280;'}`,
+    }));
+    const deptOptions = [['todos','Todos los departamentos'],['Sistemas','Sistemas'],['Compras','Compras'],['Finanzas','Finanzas'],['Operaciones','Operaciones']].map(([value,label])=>({value,label}));
+    const q = st.search.trim().toLowerCase();
+    const vacancies = this.vacancies.filter(v=>{
+      if(st.statusFilter!=='todas' && v.estatus!==st.statusFilter) return false;
+      if(st.deptFilter!=='todos' && v.depto!==st.deptFilter) return false;
+      if(q && !(`${v.id} ${v.puesto} ${v.depto} ${v.solicitante}`.toLowerCase().includes(q))) return false;
+      return true;
+    }).map(v=>{
+      const meta=this.vacStatusMeta(v.estatus);
+      return { ...v, statusLabel:meta.label, statusStyle:this.badge(meta), deptEl:this.icon(this.L(this.deptIcons[v.depto]||'apartment')),
+        prospectColor: v.prospectos>0?'#1F242E':'#c2c6cd', onClick:()=>this.openVac(v.id) };
+    });
+
+    // ---- active vacancy ----
+    const av = this.vacancies.find(v=>v.id===st.vacancyId) || this.vacancies[2];
+    const avMeta=this.vacStatusMeta(av.estatus);
+    const activeVac = { ...av, statusLabel:avMeta.label, statusStyle:this.badge(avMeta), deptEl:this.icon(this.L(this.deptIcons[av.depto]||'apartment')) };
+
+    // ---- vac tabs ----
+    const prospectsRaw = this.getProspects();
+    const tabDefs = [['solicitud','Solicitud',null],['prospectos','Prospectos',String(prospectsRaw.length||av.prospectos)],['documentos','Documentos','5'],['contratacion','Contratación',null]];
+    const vacTabs = tabDefs.map(([id,label,badge])=>({
+      label, badge,
+      onClick:()=>this.setState({ tab:id }),
+      style:`display:flex;align-items:center;gap:7px;padding:11px 16px;font-size:13.5px;font-weight:600;cursor:pointer;border-bottom:2px solid ${st.tab===id?'#2F6BD6':'transparent'};color:${st.tab===id?'#1F242E':'#8a8f99'};margin-bottom:-1px;`,
+      badgeStyle:`background:${st.tab===id?'#E9F0FC':'#F0EFEB'};color:${st.tab===id?'#2C5FD6':'#8a8f99'};font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;`,
+    }));
+
+    // ---- solicitud campos ----
+    const solicitudCampos = [
+      { label:'Folio de solicitud', value:'SOL-2026-0226' },
+      { label:'Tipo', value:av.tipo },
+      { label:'Departamento', value:av.depto },
+      { label:'Puesto', value:av.puesto },
+      { label:'Solicitante', value:av.solicitante },
+      { label:'Sueldo propuesto', value:av.sueldo },
+      { label:'Modalidad', value:'Tiempo completo · Presencial' },
+      { label:'Fecha requerida', value:'30 jun 2026' },
+    ];
+    const aprobacionPasos = [
+      { rol:'Gerente de área', persona:'Carlos Domínguez', estado:'Aprobado · 05 jun', done:true },
+      { rol:'Dirección', persona:'Fernanda Olvera', estado:'Aprobado · 06 jun', done:true },
+      { rol:'Recursos Humanos', persona:'Paola Cárdenas', estado:'Recibido · en gestión', done:true, current:true },
+    ];
+    const pasos = aprobacionPasos.map((s,i)=>({
+      rol:s.rol, persona:s.persona, estado:s.estado,
+      dotStyle:`width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;${s.done?'background:#E8F3EC;color:#1F7A4D;':'background:#F0EFEB;color:#9a9ea8;'}`,
+      iconEl:this.icon(this.L(s.done?'check':'radio_button_unchecked')),
+      lineStyle:`width:2px;flex:1;min-height:14px;background:${i<aprobacionPasos.length-1?'#E0E6DF':'transparent'};`,
+      tagStyle:`display:inline-block;margin-top:4px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;${s.current?'color:#2C5FD6;background:#E9F0FC;':'color:#1F7A4D;background:#E8F3EC;'}`,
+    }));
+
+    // ---- prospects ----
+    const prospectos = prospectsRaw.map(p=>{
+      const meta=this.prosStatusMeta(p.estatus);
+      const sel = p.id===st.prospectId;
+      return { ...p, initials:this.initials(p.nombre), statusLabel:meta.label, statusStyle:this.badge(meta),
+        rowStyle:`display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid #ECF0F6;cursor:pointer;${sel?'background:#F5F8FE;box-shadow:inset 3px 0 0 #2F6BD6;':''}`,
+        onClick:()=>this.setState({ prospectId:p.id }) };
+    });
+    const spRaw = prospectos.find(p=>p.id===st.prospectId) || prospectos[0] || {};
+    const selectedProspect = { ...spRaw,
+      esFinalista: spRaw.estatus==='finalista',
+      puedeFinalista: spRaw.id && spRaw.estatus!=='finalista' && spRaw.estatus!=='rechazado' };
+    const prospectStatusOptions = [['registrado','Registrado'],['contactado','Contactado'],['entrevista','Entrevista'],['nocontesta','No contesta'],['rechazado','Rechazado'],['finalista','Finalista']].map(([value,label])=>({value,label}));
+
+    // ---- modal ----
+    const modalOpen = !!st.modal;
+    let modalTitle='', modalBody=null;
+    if(st.modal==='nuevaSolicitud'){ modalTitle='Nueva solicitud de personal'; modalBody=this.modalNuevaSolicitud(); }
+    else if(st.modal==='registrarProspecto'){ modalTitle='Registrar prospecto'; modalBody=this.modalRegistrarProspecto(); }
+    else if(st.modal==='imprimir'){ modalTitle='Imprimir solicitud'; modalBody=this.modalImprimir(av); }
+    else if(st.modal==='notifs'){ modalTitle='Notificaciones'; modalBody=this.modalNotifs(); }
+
+    // ===== ORG / PLANTILLA =====
+    const ORG_PER_PAGE = 10;
+    const orgEstadoMeta = { ocupado:{fg:'#1F7A4D',bg:'#E8F3EC',l:'Ocupado'}, baja:{fg:'#B23A30',bg:'#FBEBE9',l:'Baja'}, proceso:{fg:'#2C5FD6',bg:'#E9F0FC',l:'Reemplazo en proceso'} };
+    const orgManager = { nombre:'Carlos Domínguez', puesto:'Gerente de Sistemas', equipo:6 };
+    const orgPositions = [
+      { puesto:'Programador Sr', ocupante:'Iván Soto', estado:'ocupado', nota:'Antigüedad 3 años' },
+      { puesto:'Programador Sr', ocupante:'Ana López', estado:'baja', nota:'Baja voluntaria · 31 may' },
+      { puesto:'Programador Jr', ocupante:'Lucía Marín', estado:'ocupado', nota:'Antigüedad 1 año' },
+      { puesto:'Administrador de BD (DBA)', ocupante:null, estado:'proceso', nota:'Reemplazo en contratación', vac:'VAC-2026-0118' },
+      { puesto:'Soporte Técnico', ocupante:'Pedro Cano', estado:'ocupado', nota:'Antigüedad 2 años' },
+      { puesto:'Soporte Técnico N1', ocupante:null, estado:'proceso', nota:'Solicitud en aprobación', vac:'VAC-2026-0155' },
+      { puesto:'Analista de Datos', ocupante:'Sofía Guerrero', estado:'ocupado', nota:'Antigüedad 1 año' },
+      { puesto:'Analista de Datos Sr', ocupante:'Marco Ibarra', estado:'ocupado', nota:'Antigüedad 4 años' },
+      { puesto:'DevOps Engineer', ocupante:'Luis Vega', estado:'ocupado', nota:'Antigüedad 2 años' },
+      { puesto:'QA Tester', ocupante:'Daniela Ríos', estado:'ocupado', nota:'Antigüedad 1 año' },
+      { puesto:'QA Tester Sr', ocupante:null, estado:'proceso', nota:'En entrevistas', vac:'VAC-2026-0161' },
+      { puesto:'Scrum Master', ocupante:'Héctor Fuentes', estado:'ocupado', nota:'Antigüedad 3 años' },
+      { puesto:'Arquitecto de Software', ocupante:'Carmen Nava', estado:'ocupado', nota:'Antigüedad 5 años' },
+      { puesto:'Líder de Proyecto', ocupante:'Rafael Mora', estado:'baja', nota:'Baja voluntaria · 01 jul' },
+      { puesto:'UX Designer', ocupante:'Paola Estrada', estado:'ocupado', nota:'Antigüedad 2 años' },
+      { puesto:'Frontend Developer', ocupante:'Jorge Castillo', estado:'ocupado', nota:'Antigüedad 1 año' },
+      { puesto:'Backend Developer', ocupante:'Natalia Peña', estado:'ocupado', nota:'Antigüedad 3 años' },
+      { puesto:'Seguridad Informática', ocupante:null, estado:'proceso', nota:'Solicitud aprobada', vac:'VAC-2026-0172' },
+    ].map(p=>{ const m=orgEstadoMeta[p.estado]; return { ...p, statusLabel:m.l, statusStyle:this.badge(m), iconEl:this.icon(p.ocupante?'user':'user-round'), avBg:p.ocupante?'#E9DCCB':'#F0EFEB', avFg:p.ocupante?'#8A5A2B':'#b0b4bc', initials:p.ocupante?this.initials(p.ocupante):'—', canReplace:p.estado==='baja', goVac:p.vac?()=>this.openVac(p.vac):null, requestReplace:()=>this.setState({modal:'nuevaSolicitud'}) }; });
+
+    const orgTotal = orgPositions.length;
+    const orgPage = st.orgPage || 1;
+    const orgTotalPages = Math.ceil(orgTotal / ORG_PER_PAGE);
+    const orgFrom = (orgPage - 1) * ORG_PER_PAGE;
+    const orgPagedPositions = orgPositions.slice(orgFrom, orgFrom + ORG_PER_PAGE);
+    const orgPagLabel = `Mostrando ${orgFrom + 1}–${Math.min(orgFrom + ORG_PER_PAGE, orgTotal)} de ${orgTotal} registros`;
+    const orgPagPages = Array.from({length: orgTotalPages}, (_,i) => ({
+      n: i + 1,
+      label: String(i + 1),
+      active: i + 1 === orgPage,
+      style: `display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid ${i+1===orgPage?'#2F6BD6':'#D8DFE9'};background:${i+1===orgPage?'#2F6BD6':'#fff'};color:${i+1===orgPage?'#fff':'#3a4250'};`,
+      onClick: ()=>this.setState({ orgPage: i + 1 }),
+    }));
+    const orgPagPrev = orgPage > 1 ? ()=>this.setState({ orgPage: orgPage - 1 }) : null;
+    const orgPagNext = orgPage < orgTotalPages ? ()=>this.setState({ orgPage: orgPage + 1 }) : null;
+    const orgPagPrevStyle = `display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;font-size:15px;font-weight:600;cursor:${orgPage>1?'pointer':'default'};border:1px solid #D8DFE9;background:#fff;color:${orgPage>1?'#3a4250':'#c0c6d0'};`;
+    const orgPagNextStyle = `display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;font-size:15px;font-weight:600;cursor:${orgPage<orgTotalPages?'pointer':'default'};border:1px solid #D8DFE9;background:#fff;color:${orgPage<orgTotalPages?'#3a4250':'#c0c6d0'};`;
+
+    // ===== SOLICITUDES (solicitante) =====
+    const solEstadoMeta = { pendiente:{fg:'#9A6B12',bg:'#FBF1DD',l:'Pendiente de aprobación'}, aprobada:{fg:'#1F7A4D',bg:'#E8F3EC',l:'Aprobada'}, rechazada:{fg:'#B23A30',bg:'#FBEBE9',l:'Rechazada'}, cancelada:{fg:'#6E7480',bg:'#F0EFEB',l:'Cancelada'} };
+    const solicitudes = [
+      { id:'SOL-2026-0231', puesto:'Soporte Técnico N1', depto:'Sistemas', estatus:'pendiente', etapa:'En Gerente de área', fecha:'14 jun 2026' },
+      { id:'SOL-2026-0226', puesto:'Programador Sr', depto:'Sistemas', estatus:'aprobada', vac:'VAC-2026-0142', fecha:'05 jun 2026' },
+      { id:'SOL-2026-0210', puesto:'Analista de Compras', depto:'Compras', estatus:'aprobada', vac:'VAC-2026-0138', fecha:'20 may 2026' },
+      { id:'SOL-2026-0220', puesto:'Becario de Sistemas', depto:'Sistemas', estatus:'rechazada', motivo:'Presupuesto no autorizado para becarios en Q2.', fecha:'28 may 2026' },
+    ].map(s=>{ const m=solEstadoMeta[s.estatus]; const goVac=s.vac?()=>this.openVac(s.vac):null; return { ...s, statusLabel:m.l, statusStyle:this.badge(m), goVac, rowClick:goVac, hasVac:!!s.vac, vacBtnStyle:`display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px;padding:7px 12px;border-radius:8px;cursor:${s.vac?'pointer':'default'};white-space:nowrap;background:${s.vac?'#EDF2FC':'#F0F3F7'};color:${s.vac?'#2F6BD6':'#b0b6c3'};` }; });
+
+    const SOL_PER_PAGE = 10;
+    const solTotal = solicitudes.length;
+    const solPage = st.solPage || 1;
+    const solTotalPages = Math.ceil(solTotal / SOL_PER_PAGE);
+    const solFrom = (solPage - 1) * SOL_PER_PAGE;
+    const solPagedItems = solicitudes.slice(solFrom, solFrom + SOL_PER_PAGE);
+    const solPagLabel = `Mostrando ${solFrom + 1}–${Math.min(solFrom + SOL_PER_PAGE, solTotal)} de ${solTotal} registros`;
+    const solPagPages = Array.from({length: solTotalPages}, (_,i) => ({
+      n: i+1, label: String(i+1),
+      active: i+1 === solPage,
+      style: `display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid ${i+1===solPage?'#2F6BD6':'#D8DFE9'};background:${i+1===solPage?'#2F6BD6':'#fff'};color:${i+1===solPage?'#fff':'#3a4250'};`,
+      onClick: ()=>this.setState({ solPage: i+1 }),
+    }));
+    const solPagPrev = solPage > 1 ? ()=>this.setState({ solPage: solPage-1 }) : null;
+    const solPagNext = solPage < solTotalPages ? ()=>this.setState({ solPage: solPage+1 }) : null;
+    const solPagPrevStyle = `display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;font-size:15px;font-weight:600;cursor:${solPage>1?'pointer':'default'};border:1px solid #D8DFE9;background:#fff;color:${solPage>1?'#3a4250':'#c0c6d0'};`;
+    const solPagNextStyle = `display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;font-size:15px;font-weight:600;cursor:${solPage<solTotalPages?'pointer':'default'};border:1px solid #D8DFE9;background:#fff;color:${solPage<solTotalPages?'#3a4250':'#c0c6d0'};`;
+
+    // ===== APROBACIONES (aprobador) =====
+    const approvals = [
+      { id:'SOL-2026-0231', puesto:'Soporte Técnico N1', depto:'Sistemas', solicitante:'Mónica Reyes', tipo:'Nueva posición', sueldo:'$14,000', fecha:'14 jun', ruta:'Gerente · Director · RH', etapa:'Tu aprobación', tuTurno:true, justificacion:'Incremento sostenido de tickets de soporte (+38% trimestral).' },
+      { id:'SOL-2026-0229', puesto:'Ejecutivo de Ventas', depto:'Compras', solicitante:'Verónica Lugo', tipo:'Nueva posición', sueldo:'$20,000', fecha:'13 jun', ruta:'Gerente · Director · RH', etapa:'Tu aprobación', tuTurno:true, justificacion:'Cobertura de nueva zona comercial.' },
+      { id:'SOL-2026-0218', puesto:'Almacenista', depto:'Operaciones', solicitante:'Hugo Ramírez', tipo:'Reemplazo', sueldo:'$11,000', fecha:'10 jun', ruta:'Gerente ✓ · Director · RH', etapa:'Tu aprobación', tuTurno:true, justificacion:'Reemplazo por baja de almacenista.' },
+    ].map(a=>{ const resolved=st.approvalsResolved[a.id]; return { ...a, resolved, pendiente: a.tuTurno && !resolved, espera: !a.tuTurno, canAct: !resolved, iconEl:this.icon(this.L(this.deptIcons[a.depto]||'apartment')),
+      approve:()=>this.setState({approvalsResolved:{...st.approvalsResolved,[a.id]:'aprobada'}}),
+      reject:()=>this.setState({approvalsResolved:{...st.approvalsResolved,[a.id]:'rechazada'}}),
+      resolvedStyle: resolved? this.badge(resolved==='aprobada'?{fg:'#1F7A4D',bg:'#E8F3EC'}:{fg:'#B23A30',bg:'#FBEBE9'}) : '',
+      resolvedLabel: resolved==='aprobada'?'Aprobada por ti':(resolved==='rechazada'?'Rechazada por ti':'') }; });
+    const approvalsPending = approvals.filter(a=>a.tuTurno && !a.resolved).length;
+
+    const aprovSearch = st.aprovSearch || '';
+    const aprovDateFrom = st.aprovDateFrom || '';
+    const aprovDateTo = st.aprovDateTo || '';
+    const aprovFiltered = approvals.filter(a => {
+      const q = aprovSearch.toLowerCase();
+      const matchQ = !q || a.puesto.toLowerCase().includes(q) || a.depto.toLowerCase().includes(q) || a.solicitante.toLowerCase().includes(q) || a.id.toLowerCase().includes(q);
+      return matchQ;
+    });
+    const APROV_PER_PAGE = 10;
+    const aprovTotal = aprovFiltered.length;
+    const aprovPage = st.aprovPage || 1;
+    const aprovTotalPages = Math.max(1, Math.ceil(aprovTotal / APROV_PER_PAGE));
+    const aprovFrom = (aprovPage - 1) * APROV_PER_PAGE;
+    const aprovPagedItems = aprovFiltered.slice(aprovFrom, aprovFrom + APROV_PER_PAGE);
+    const aprovPagLabel = aprovTotal ? `Mostrando ${aprovFrom + 1}–${Math.min(aprovFrom + APROV_PER_PAGE, aprovTotal)} de ${aprovTotal} registros` : 'Sin resultados';
+    const aprovPagPages = Array.from({length: aprovTotalPages}, (_,i) => ({
+      n: i+1, label: String(i+1),
+      style: `display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid ${i+1===aprovPage?'#2F6BD6':'#D8DFE9'};background:${i+1===aprovPage?'#2F6BD6':'#fff'};color:${i+1===aprovPage?'#fff':'#3a4250'};`,
+      onClick: ()=>this.setState({ aprovPage: i+1 }),
+    }));
+    const aprovPagPrev = aprovPage > 1 ? ()=>this.setState({ aprovPage: aprovPage-1 }) : null;
+    const aprovPagNext = aprovPage < aprovTotalPages ? ()=>this.setState({ aprovPage: aprovPage+1 }) : null;
+    const aprovPagPrevStyle = `display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;font-size:15px;font-weight:600;cursor:${aprovPage>1?'pointer':'default'};border:1px solid #D8DFE9;background:#fff;color:${aprovPage>1?'#3a4250':'#c0c6d0'};`;
+    const aprovPagNextStyle = `display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;font-size:15px;font-weight:600;cursor:${aprovPage<aprovTotalPages?'pointer':'default'};border:1px solid #D8DFE9;background:#fff;color:${aprovPage<aprovTotalPages?'#3a4250':'#c0c6d0'};`;
+
+
+    // ===== SEGUIMIENTO (solicitante) =====
+    const segMilestones = [
+      { label:'Solicitud aprobada', estado:'done', date:'06 jun' },
+      { label:'RH asignado', estado:'done', date:'06 jun', detail:'Paola Cárdenas' },
+      { label:'Prospectos registrados', estado:'done', date:'08 jun', detail:'6 prospectos en proceso' },
+      { label:'Entrevistas en proceso', estado:'current', date:'11 jun', detail:'2 candidatos en entrevista' },
+      { label:'Finalista seleccionado', estado:'todo' },
+      { label:'Documentación', estado:'todo' },
+      { label:'Contratación', estado:'todo' },
+    ].map((s,i,arr)=>({ ...s,
+      dotStyle:`width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;z-index:1;${s.estado==='done'?'background:#1F7A4D;color:#fff;':s.estado==='current'?'background:#fff;border:2px solid #2F6BD6;color:#2F6BD6;':'background:#F0EFEB;color:#b0b4bc;'}`,
+      iconEl:this.icon(s.estado==='done'?'check':(s.estado==='current'?'dot':'circle')),
+      lineStyle:`position:absolute;left:14px;top:30px;width:2px;height:calc(100% - 22px);background:${i<arr.length-1?(s.estado==='done'?'#1F7A4D':'#D5DCE8'):'transparent'};`,
+      labelStyle:`font-size:13.5px;font-weight:600;color:${s.estado==='todo'?'#a2a6b0':'#1F242E'};` }));
+    const segVacs = this.vacancies.filter(v=>['prospectos','entrevistas','finalista','contratacion'].includes(v.estatus)).map(v=>{ const meta=this.vacStatusMeta(v.estatus); const pct={prospectos:43,entrevistas:57,finalista:71,contratacion:86}[v.estatus]||30; return { id:v.id, puesto:v.puesto, statusLabel:meta.label, statusStyle:this.badge(meta), pct, barStyle:`height:100%;width:${pct}%;background:#2F6BD6;border-radius:6px;`, onClick:()=>this.openVac(v.id) }; });
+
+    // ===== RECURSOS (asignación) =====
+    const recDefs = [ ['laptop','Laptop / equipo de cómputo','laptop','Sistemas'],['correo','Correo corporativo','mail','Sistemas'],['vpn','Acceso VPN','shield-check','Sistemas'],['erp','Acceso a ERP','database','Sistemas'],['gafete','Tarjeta de acceso / gafete','credit-card','Operaciones'],['uniforme','Uniforme','shirt','Recursos Humanos'],['tools','Herramientas de trabajo','wrench','Sistemas'] ];
+    const recursos = recDefs.map(([key,label,ic,resp])=>{ const on=!!st.resources[key]; return { key,label,resp, iconEl:this.icon(ic), done:on,
+      rowStyle:`display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid ${on?'#c9e6d4':'#D8DFE9'};border-radius:11px;background:${on?'#F4FAF6':'#fff'};cursor:pointer;`,
+      checkStyle:`width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none;${on?'background:#1F7A4D;color:#fff;':'background:#fff;border:2px solid #d8d4cb;color:transparent;'}`,
+      checkEl:this.icon('check'), toggle:()=>this.setState({resources:{...st.resources,[key]:!on}}) }; });
+    const recDone = recursos.filter(r=>r.done).length;
+    const recFinalist = { nombre:'Laura Méndez', puesto:'Supervisor de Operaciones', vac:'VAC-2026-0129', ingreso:'01 jul 2026', numero:'PROV-04821' };
+
+    // ===== DOCUMENTOS (vac tab) =====
+    const docMeta = { aprobado:{fg:'#1F7A4D',bg:'#E8F3EC',l:'Aprobado'}, rechazado:{fg:'#B23A30',bg:'#FBEBE9',l:'Rechazado'}, pendiente:{fg:'#9A6B12',bg:'#FBF1DD',l:'Pendiente de envío'}, revision:{fg:'#2C5FD6',bg:'#E9F0FC',l:'En revisión'} };
+    const docDefs = [ ['INE / Identificación oficial','aprobado','10 jun',''],['CURP','aprobado','10 jun',''],['Comprobante de domicilio','rechazado','11 jun','Documento ilegible, favor de reenviar.'],['Acta de nacimiento','revision','12 jun',''],['Comprobante de estudios','pendiente','',''],['Constancia de situación fiscal','pendiente','',''] ];
+    const documentos = docDefs.map((d,i)=>{ const est=st.docStatus[i]||d[1]; const m=docMeta[est]; return { idx:i, label:d[0], fecha:d[2], motivo:est==='rechazado'?(d[3]||'Rechazado por RH'):'', estatus:est, statusLabel:m.l, statusStyle:this.badge(m), uploaded:est!=='pendiente',
+      iconEl:this.icon(est==='aprobado'?'file-check':(est==='rechazado'?'file-x':'file-text')), iconColor:m.fg,
+      approve:()=>this.setState({docStatus:{...st.docStatus,[i]:'aprobado'}}), reject:()=>this.setState({docStatus:{...st.docStatus,[i]:'rechazado'}}) }; });
+    const docsAprob = documentos.filter(d=>d.estatus==='aprobado').length;
+
+    // ===== CONTRATACIÓN (vac tab) =====
+    const contratoDefs = [ ['numero','Generar número provisional de empleado','El prospecto usará este folio para acceder al portal.','hash'],['requisitos','Prospecto completa requisitos en portal','Datos, documentos y cuestionarios.','clipboard-check'],['recursos','Departamento asigna recursos','Equipo, accesos y herramientas de ingreso.','package'],['contrato','Generar contrato (plantilla corporativa)','Se genera automáticamente con los datos de la vacante.','file-text'],['expediente','Generar expediente','Consolidar documentación validada.','folder'],['alta','Alta en sistema externo de RH','Integración con nómina y sistema de RH.','arrow-right-left'],['cubierta','Marcar vacante como cubierta','Cierra la vacante y conserva el historial.','circle-check'] ];
+    const contratoSteps = contratoDefs.map(([key,label,desc,ic],i)=>{ const done=!!st.contratoDone[key]; return { key,label,desc, idx:i+1, iconEl:this.icon(ic), checkEl:this.icon('check'), done,
+      numStyle:`width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700;font-size:13px;${done?'background:#1F7A4D;color:#fff;':'background:#EDF2FC;color:#2F6BD6;'}`,
+      toggle:()=>this.setState({contratoDone:{...st.contratoDone,[key]:!done}}) }; });
+    const contratoCount = contratoSteps.filter(s=>s.done).length;
+
+    // ===== CONFIG (admin) =====
+    const configChains = [
+      { depto:'Sistemas', cadena:['Gerente de Sistemas','Director de TI','Recursos Humanos'] },
+      { depto:'Compras', cadena:['Gerente de Compras','Dirección Administrativa','Recursos Humanos'] },
+      { depto:'Finanzas', cadena:['Gerente de Finanzas','Dirección Administrativa','Recursos Humanos'] },
+      { depto:'Operaciones', cadena:['Jefe de Operaciones','Gerente de Planta','Dirección','Recursos Humanos'] },
+    ].map(c=>({ ...c, iconEl:this.icon(this.L(this.deptIcons[c.depto]||'apartment')) }));
+
+    // ===== CONTRATACIÓN (global) =====
+    const finMap={'VAC-2026-0129':'Laura Méndez','VAC-2026-0118':'Jorge Salinas'};
+    const contratacionList = this.vacancies.filter(v=>['finalista','contratacion'].includes(v.estatus)).map(v=>{ const meta=this.vacStatusMeta(v.estatus); return { id:v.id, puesto:v.puesto, depto:v.depto, finalista:finMap[v.id]||'—', statusLabel:meta.label, statusStyle:this.badge(meta), iconEl:this.icon(this.L(this.deptIcons[v.depto]||'apartment')), onClick:()=>this.openVac(v.id) }; });
+    const finalProspect = prospectos.find(p=>p.estatus==='finalista');
+    const contratoFinalistName = finalProspect ? finalProspect.nombre : (finMap[av.id]||'Sin finalista aún');
+    const contratoFinalistInitials = finalProspect ? finalProspect.initials : this.initials(contratoFinalistName);
+
+    const staticIcons={}; ['briefcase','settings','search','bell','arrow-right','filter','plus','arrow-left','building-2','user','calendar','clock','printer','user-plus','award','download','eye-off','chevron-right'].forEach(n=>staticIcons['ico_'+n.replace(/-/g,'_')]=this.icon(n));
+
+    return {
+      ...staticIcons,
+      roleLabel, userName:u.name, userInitials:u.initials,
+      roles, navItems,
+      viewTitle: t[0], viewSubtitle: st.view==='vacante' ? `${av.puesto} · ${av.id}` : t[1],
+      search: st.search, onSearch:(e)=>this.setState({ search:e.target.value }),
+      openNotifs:()=>this.setState({ modal:'notifs' }),
+      isDashboard: st.view==='dashboard', isBandeja: st.view==='bandeja', isVacante: st.view==='vacante',
+      isSolicitante: st.role==='solicitante', isNotSolicitante: st.role!=='solicitante',
+      hasProspectos: prospectos.length > 0, noProspectos: prospectos.length === 0,
+      isOrg: st.view==='org', isSolicitudes: st.view==='solicitudes', isSeguimiento: st.view==='seguimiento', isRecursos: st.view==='recursos', isAprobaciones: st.view==='aprobaciones', isContratacionView: st.view==='contratacion', isConfig: st.view==='config', isParams: st.view==='params', isUsuarios: st.view==='usuarios',
+      isTabSeguimiento: st.tab==='seguimiento', isTabDocumentos: st.tab==='documentos', isTabRecursos: st.tab==='recursos', isTabContratacion: st.tab==='contratacion',
+      orgManager, orgPositions, orgPagedPositions, orgPagLabel, orgPagPages, orgPagPrev, orgPagNext, orgPagPrevStyle, orgPagNextStyle, solicitudes, solPagedItems, solPagLabel, solPagPages, solPagPrev, solPagNext, solPagPrevStyle, solPagNextStyle, approvals, aprovPagedItems, aprovPagLabel, aprovPagPages, aprovPagPrev, aprovPagNext, aprovPagPrevStyle, aprovPagNextStyle, aprovSearch, onAprovSearch:(e)=>this.setState({aprovSearch:e.target.value,aprovPage:1}), datePickerEl: this.dateRangePicker(), approvalsPending, segMilestones, segVacs,
+      recursos, recDone, recTotal:recursos.length, recFinalist, documentos, docsAprob, docsTotal:documentos.length,
+      contratoSteps, contratoCount, contratoTotal:contratoSteps.length, configChains, contratacionList,
+      contratoFinalistName, contratoFinalistInitials,
+      kpis, pipeline, activity, attention, goBandeja:()=>this.setState({ view:'bandeja' }), goDashboard:()=>this.go('dashboard'),
+      statusFilters, deptOptions, deptFilter:st.deptFilter, onDeptFilter:(e)=>this.setState({ deptFilter:e.target.value }),
+      vacancies, openNuevaSolicitud:()=>this.setState({ modal:'nuevaSolicitud' }),
+      activeVac, vacTabs,
+      isTabSolicitud: st.tab==='solicitud', isTabProspectos: st.tab==='prospectos',
+      tabPlaceholder: ['documentos','contratacion'].includes(st.tab),
+      tabPlaceholderText: 'Contenido de “'+st.tab+'” — en construcción',
+      solicitudCampos, aprobacionPasos:pasos,
+      prospectos, selectedProspect, prospectStatusOptions,
+      onProspectStatus:(e)=>this.setState({ prospectEdits:{ ...st.prospectEdits, [st.prospectId]:e.target.value } }),
+      marcarFinalista:()=>this.setState({ finalistOverride:{ ...st.finalistOverride, [st.vacancyId]:st.prospectId }, prospectEdits:{ ...st.prospectEdits, [st.prospectId]:'finalista' } }),
+      openRegistrarProspecto:()=>this.setState({ modal:'registrarProspecto' }),
+      openImprimir:()=>this.setState({ modal:'imprimir' }),
+      modalOpen, modalTitle, modalBody, closeModal:()=>this.setState({ modal:null }), stop:(e)=>e.stopPropagation(),
+    };
+  }
+
+  field(label, placeholder, type){
+    return React.createElement('div', { style:{ marginBottom:'14px' } },
+      React.createElement('div', { style:{ fontSize:'12px', fontWeight:600, color:'#6b7280', marginBottom:'5px' } }, label),
+      type==='select'
+        ? React.createElement('select', { style:{ width:'100%', border:'1px solid #CDD5E2', borderRadius:'9px', padding:'10px 11px', fontFamily:'inherit', fontSize:'13.5px', background:'#F3F6FA', color:'#2b313c' } }, (placeholder||[]).map((o,i)=>React.createElement('option',{key:i},o)))
+        : type==='textarea'
+        ? React.createElement('textarea', { placeholder, rows:3, style:{ width:'100%', border:'1px solid #CDD5E2', borderRadius:'9px', padding:'10px 11px', fontFamily:'inherit', fontSize:'13.5px', resize:'vertical' } })
+        : React.createElement('input', { placeholder, style:{ width:'100%', border:'1px solid #CDD5E2', borderRadius:'9px', padding:'10px 11px', fontFamily:'inherit', fontSize:'13.5px' } })
+    );
+  }
+  modalNuevaSolicitud(){
+    return React.createElement('div', {},
+      React.createElement('div',{ style:{ display:'flex', gap:'10px', marginBottom:'18px' } },
+        React.createElement('div',{ style:{ flex:1, border:'2px solid #2F6BD6', background:'#F5F8FE', borderRadius:'10px', padding:'13px', cursor:'pointer' } },
+          React.createElement('div',{ style:{ fontWeight:700, fontSize:'13.5px', color:'#2C5FD6' } }, '↻ Reemplazo de personal'),
+          React.createElement('div',{ style:{ fontSize:'12px', color:'#6b7280', marginTop:'3px' } }, 'Basado en una posición existente')),
+        React.createElement('div',{ style:{ flex:1, border:'1px solid #CDD5E2', borderRadius:'10px', padding:'13px', cursor:'pointer' } },
+          React.createElement('div',{ style:{ fontWeight:700, fontSize:'13.5px', color:'#3a4250' } }, '＋ Nueva posición'),
+          React.createElement('div',{ style:{ fontSize:'12px', color:'#6b7280', marginTop:'3px' } }, 'Puesto existente o nuevo'))),
+      React.createElement('div',{ style:{ background:'#FBF6EE', border:'1px solid #efe1cb', borderRadius:'9px', padding:'11px 13px', fontSize:'12.5px', color:'#8A5A2B', marginBottom:'18px' } }, 'ℹ Reemplazo de Ana López — el sistema precargó los datos del puesto Programador Sr.'),
+      React.createElement('div',{ style:{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'0 16px' } },
+        this.field('Departamento','select',['Sistemas','Compras','Finanzas','Operaciones']),
+        this.field('Puesto', 'Programador Sr'),
+        this.field('Sueldo propuesto', '$48,000'),
+        this.field('Fecha requerida', '30 jun 2026')),
+      this.field('Justificación', 'Describe la necesidad de personal…', 'textarea'),
+      React.createElement('div',{ style:{ display:'flex', justifyContent:'flex-end', gap:'10px', marginTop:'8px' } },
+        React.createElement('div',{ onClick:()=>this.setState({modal:null}), style:{ padding:'10px 18px', borderRadius:'9px', border:'1px solid #CDD5E2', fontWeight:600, fontSize:'13px', color:'#3a4250', cursor:'pointer' } }, 'Cancelar'),
+        React.createElement('div',{ onClick:()=>this.setState({modal:null}), style:{ padding:'10px 18px', borderRadius:'9px', background:'#2F6BD6', color:'#fff', fontWeight:600, fontSize:'13px', cursor:'pointer' } }, 'Enviar a aprobación')));
+  }
+  modalRegistrarProspecto(){
+    return React.createElement('div', {},
+      React.createElement('div',{ style:{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'0 16px' } },
+        this.field('Nombre completo','Nombre del prospecto'),
+        this.field('Teléfono','55 0000 0000'),
+        this.field('Fuente','select',['Referido interno','LinkedIn','Indeed','Bolsa universitaria','Otro']),
+        this.field('Experiencia','Años · tecnologías')),
+      this.field('Observaciones iniciales','Notas del primer contacto…','textarea'),
+      React.createElement('div',{ style:{ display:'flex', alignItems:'center', gap:'8px', background:'#FBF6EE', border:'1px solid #efe1cb', borderRadius:'9px', padding:'10px 12px', fontSize:'12.5px', color:'#8A5A2B', marginBottom:'14px' } }, '👤 Modo asistido por RH: estás capturando en representación del prospecto.'),
+      React.createElement('div',{ style:{ display:'flex', justifyContent:'flex-end', gap:'10px' } },
+        React.createElement('div',{ onClick:()=>this.setState({modal:null}), style:{ padding:'10px 18px', borderRadius:'9px', border:'1px solid #CDD5E2', fontWeight:600, fontSize:'13px', color:'#3a4250', cursor:'pointer' } }, 'Cancelar'),
+        React.createElement('div',{ onClick:()=>this.setState({modal:null}), style:{ padding:'10px 18px', borderRadius:'9px', background:'#2F6BD6', color:'#fff', fontWeight:600, fontSize:'13px', cursor:'pointer' } }, 'Registrar prospecto')));
+  }
+  modalImprimir(av){
+    return React.createElement('div', {},
+      React.createElement('div',{ style:{ border:'1px solid #D8DFE9', borderRadius:'10px', padding:'22px', background:'#FCFBF8' } },
+        React.createElement('div',{ style:{ textAlign:'center', borderBottom:'1px solid #D5DCE8', paddingBottom:'12px', marginBottom:'14px' } },
+          React.createElement('div',{ style:{ fontWeight:800, fontSize:'15px' } }, 'Solicitud de Personal'),
+          React.createElement('div',{ style:{ fontFamily:'IBM Plex Mono, monospace', fontSize:'12px', color:'#9a9ea8', marginTop:'2px' } }, 'SOL-2026-0226 · '+av.id)),
+        React.createElement('div',{ style:{ fontSize:'13px', color:'#3a4250', lineHeight:'1.9' } },
+          React.createElement('div',{}, React.createElement('b',{},'Puesto: '), av.puesto),
+          React.createElement('div',{}, React.createElement('b',{},'Departamento: '), av.depto),
+          React.createElement('div',{}, React.createElement('b',{},'Tipo: '), av.tipo),
+          React.createElement('div',{}, React.createElement('b',{},'Sueldo: '), av.sueldo),
+          React.createElement('div',{}, React.createElement('b',{},'Solicitante: '), av.solicitante))),
+      React.createElement('div',{ style:{ display:'flex', justifyContent:'flex-end', gap:'10px', marginTop:'16px' } },
+        React.createElement('div',{ onClick:()=>this.setState({modal:null}), style:{ padding:'10px 18px', borderRadius:'9px', border:'1px solid #CDD5E2', fontWeight:600, fontSize:'13px', color:'#3a4250', cursor:'pointer' } }, 'Cerrar'),
+        React.createElement('div',{ onClick:()=>window.print(), style:{ padding:'10px 18px', borderRadius:'9px', background:'#2F6BD6', color:'#fff', fontWeight:600, fontSize:'13px', cursor:'pointer' } }, '🖨 Imprimir / PDF')));
+  }
+  modalNotifs(){
+    const items=[['person_add','#2C5FD6','#E9F0FC','Nuevo prospecto registrado','VAC-2026-0142 · hace 2 h'],['verified','#1F7A4D','#E8F3EC','Solicitud aprobada por Dirección','SOL-2026-0226 · ayer'],['upload_file','#6B4FCC','#EEE9FB','Documentos pendientes de validar','VAC-2026-0118 · ayer']];
+    return React.createElement('div', { style:{ display:'flex', flexDirection:'column' } },
+      items.map((it,i)=>React.createElement('div',{ key:i, style:{ display:'flex', gap:'12px', padding:'13px 0', borderBottom:'1px solid #F2EFE9' } },
+        React.createElement('span',{ style:{ width:'30px', height:'30px', borderRadius:'8px', background:it[2], color:it[1], display:'flex', alignItems:'center', justifyContent:'center', flex:'none' } }, React.createElement('i',{ className:it[0], style:{ fontSize:'15px' } })),
+        React.createElement('div',{},
+          React.createElement('div',{ style:{ fontSize:'13px', fontWeight:600, color:'#2b313c' } }, it[3]),
+          React.createElement('div',{ style:{ fontSize:'11.5px', color:'#a2a6b0' } }, it[4])))));
+  }
+}
+</script>
+</body>
+</html>

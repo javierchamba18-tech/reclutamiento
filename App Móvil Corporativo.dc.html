@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<style>
+*{box-sizing:border-box;}
+body{margin:0;background:#D1D1D6;-webkit-font-smoothing:antialiased;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,sans-serif;}
+::-webkit-scrollbar{display:none;}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#D1D1D6;display:flex;align-items:center;justify-content:center;padding:48px 24px;">
+
+  <!-- PHONE FRAME -->
+  <div style="width:390px;height:844px;border-radius:52px;background:#1C1C1E;padding:10px;position:relative;flex:none;box-shadow:0 0 0 1.5px #3C3C3E,0 40px 80px rgba(0,0,0,0.6),inset 0 0 0 1px rgba(255,255,255,0.05);">
+
+    <!-- Dynamic Island -->
+    <div style="position:absolute;top:20px;left:50%;transform:translateX(-50%);width:122px;height:36px;background:#000;border-radius:20px;z-index:30;pointer-events:none;"></div>
+
+    <!-- SCREEN -->
+    <div style="position:relative;width:100%;height:100%;border-radius:44px;background:#fff;overflow:hidden;">
+
+      <!-- APP FLEX COLUMN -->
+      <div style="display:flex;flex-direction:column;height:100%;">
+
+        <!-- STATUS BAR -->
+        <div style="height:59px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;">
+          <span style="font-size:15px;font-weight:600;color:#1C1C1E;letter-spacing:-0.3px;">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg width="17" height="11" viewBox="0 0 17 11">
+              <rect x="0" y="7" width="3" height="4" rx="0.5" fill="#1C1C1E"></rect>
+              <rect x="4.7" y="5" width="3" height="6" rx="0.5" fill="#1C1C1E"></rect>
+              <rect x="9.4" y="2.5" width="3" height="8.5" rx="0.5" fill="#1C1C1E"></rect>
+              <rect x="14.1" y="0" width="3" height="11" rx="0.5" fill="#1C1C1E" opacity="0.3"></rect>
+            </svg>
+            <svg width="16" height="12" viewBox="0 0 24 18">
+              <path d="M1.5 7C6 2.8 18 2.8 22.5 7" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" fill="none"></path>
+              <path d="M5 11C8 8 16 8 19 11" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" fill="none"></path>
+              <path d="M8.5 15C10 13.5 14 13.5 15.5 15" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" fill="none"></path>
+              <circle cx="12" cy="17.5" r="1.5" fill="#1C1C1E"></circle>
+            </svg>
+            <svg width="26" height="12" viewBox="0 0 26 12">
+              <rect x="0.75" y="1" width="21.5" height="10" rx="2" stroke="#1C1C1E" stroke-width="1.5" fill="none"></rect>
+              <rect x="2" y="2.5" width="18" height="7" rx="1" fill="#1C1C1E"></rect>
+              <path d="M23.25 4.5v3c.8-.3 1.5-.9 1.5-1.5s-.7-1.2-1.5-1.5z" fill="#1C1C1E" opacity="0.4"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- MAIN HEADER (home) -->
+        <sc-if value="{{ showMainHeader }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:2px 16px 12px;display:flex;align-items:center;gap:12px;flex:none;">
+          <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(145deg,#5C3D11,#A67820);border:2.5px solid #C8902A;display:flex;align-items:center;justify-content:center;flex:none;">
+            <span style="font-size:16px;font-weight:700;color:#fff;letter-spacing:-.5px;">DC</span>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:12px;color:#8E8E93;font-weight:400;line-height:1.3;">Buenos días</div>
+            <div style="font-size:17px;font-weight:700;color:#1C1C1E;letter-spacing:-0.4px;line-height:1.2;">Diego Castillo</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:#F2F2F7;display:flex;align-items:center;justify-content:center;flex:none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path>
+              </svg>
+            </div>
+            <div onClick="{{ goNotif }}" style="width:36px;height:36px;border-radius:50%;background:#F2F2F7;display:flex;align-items:center;justify-content:center;flex:none;position:relative;cursor:pointer;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <div style="position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#FF3B30;border:1.5px solid #F2F2F7;"></div>
+            </div>
+          </div>
+        </div>
+        <div style="height:3px;background:linear-gradient(90deg,#7A4E08 0%,#C8902A 25%,#E8C040 50%,#C8902A 75%,#7A4E08 100%);flex:none;"></div>
+        </sc-if>
+
+        <!-- NOTIFICACIONES HEADER -->
+        <sc-if value="{{ isNotif }}" hint-placeholder-val="">
+        <div style="padding:4px 16px 12px;display:flex;align-items:center;gap:8px;flex:none;">
+          <div onClick="{{ goHome }}" style="width:36px;height:36px;border-radius:50%;background:#F2F2F7;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </div>
+          <div style="flex:1;text-align:center;font-size:17px;font-weight:600;color:#1C1C1E;letter-spacing:-0.3px;">Centro de notificaciones</div>
+          <div style="width:36px;"></div>
+        </div>
+        </sc-if>
+
+        <!-- VACANTES MAIN HEADER (inicio / plantilla / solicitudes) -->
+        <sc-if value="{{ isVacMain }}" hint-placeholder-val="">
+        <div style="padding:0 16px 12px;flex:none;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div onClick="{{ goHome }}" style="width:34px;height:34px;border-radius:50%;background:#F2F2F7;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </div>
+            <div style="flex:1;font-size:24px;font-weight:800;color:#1C1C1E;letter-spacing:-0.6px;">Vacantes</div>
+            <div onClick="{{ goNueva }}" style="width:34px;height:34px;border-radius:50%;background:#007AFF;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </div>
+          </div>
+          <div style="display:flex;background:#EFEFF0;border-radius:9px;padding:2px;gap:2px;">
+            <div onClick="{{ tabInicio }}" style="{{ segInicioStyle }}">Inicio</div>
+            <div onClick="{{ tabPlantilla }}" style="{{ segPlantillaStyle }}">Mi plantilla</div>
+            <div onClick="{{ tabSolic }}" style="{{ segSolicStyle }}">Solicitudes</div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- VACANTES SUB HEADER (detalle / nueva) -->
+        <sc-if value="{{ isVacSub }}" hint-placeholder-val="">
+        <div style="padding:4px 12px 12px;display:flex;align-items:center;gap:4px;flex:none;">
+          <div onClick="{{ vacBack }}" style="display:inline-flex;align-items:center;gap:1px;cursor:pointer;width:82px;flex:none;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span style="font-size:16px;color:#007AFF;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ subBackLabel }}</span>
+          </div>
+          <div style="flex:1;text-align:center;font-size:16px;font-weight:600;color:#1C1C1E;letter-spacing:-0.3px;white-space:nowrap;">{{ subTitle }}</div>
+          <div style="width:82px;flex:none;"></div>
+        </div>
+        </sc-if>
+
+        <!-- SCROLLABLE CONTENT -->
+        <div style="flex:1;overflow-y:auto;min-height:0;">
+
+          <!-- ===== HOME ===== -->
+          <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+          <div>
+
+            <!-- Accesos recientes -->
+            <div style="padding:12px 16px 10px;">
+              <div style="font-size:13.5px;font-weight:600;color:#1C1C1E;display:flex;align-items:center;gap:6px;margin-bottom:12px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-3.2"></path>
+                </svg>
+                Accesos recientes
+              </div>
+              <div style="display:flex;gap:18px;overflow-x:auto;padding-bottom:4px;">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;cursor:pointer;">
+                  <div style="width:52px;height:52px;border-radius:50%;background:#1A3060;display:flex;align-items:center;justify-content:center;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><polygon points="3 11 22 2 13 21 11 13 3 11" fill="white"></polygon></svg>
+                  </div>
+                  <span style="font-size:10px;color:#3C3C43;text-align:center;max-width:58px;line-height:1.3;font-weight:500;">ABRIR POR...</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;cursor:pointer;">
+                  <div style="width:52px;height:52px;border-radius:50%;background:#B87218;display:flex;align-items:center;justify-content:center;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                  </div>
+                  <span style="font-size:10px;color:#3C3C43;text-align:center;max-width:58px;line-height:1.3;font-weight:500;">DIRECTORIO</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;cursor:pointer;">
+                  <div style="width:52px;height:52px;border-radius:50%;background:#2B78CB;display:flex;align-items:center;justify-content:center;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                  <span style="font-size:10px;color:#3C3C43;text-align:center;max-width:58px;line-height:1.3;font-weight:500;">PERFIL</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;cursor:pointer;">
+                  <div style="width:52px;height:52px;border-radius:50%;background:#1F9B5C;display:flex;align-items:center;justify-content:center;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 12a11.05 11.05 0 0 0-22 0zm-5 7a3 3 0 0 1-6 0v-7"></path>
+                    </svg>
+                  </div>
+                  <span style="font-size:10px;color:#3C3C43;text-align:center;max-width:58px;line-height:1.3;font-weight:500;">VACACIONES</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;cursor:pointer;">
+                  <div style="width:52px;height:52px;border-radius:50%;background:#2A78C4;display:flex;align-items:center;justify-content:center;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path>
+                    </svg>
+                  </div>
+                  <span style="font-size:10px;color:#3C3C43;text-align:center;max-width:58px;line-height:1.3;font-weight:500;">SALAS DE...</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gafete Digital -->
+            <div style="margin:4px 14px 10px;border-radius:14px;overflow:hidden;background:linear-gradient(100deg,#0C1B44 0%,#183070 55%,#0E4060 100%);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;min-height:84px;cursor:pointer;">
+              <div>
+                <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;">Gafete Digital</div>
+                <div style="width:24px;height:24px;border-radius:6px;border:1.5px solid rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" x2="21" y1="14" y2="3"></line>
+                  </svg>
+                </div>
+              </div>
+              <div style="width:110px;height:70px;background:rgba(255,255,255,0.12);border-radius:8px;padding:8px 10px;position:relative;flex:none;">
+                <div style="position:absolute;top:7px;right:8px;opacity:0.55;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polygon points="3 11 22 2 13 21 11 13 3 11" fill="rgba(255,255,255,0.9)"></polygon></svg>
+                </div>
+                <div style="display:flex;gap:6px;align-items:flex-start;">
+                  <div style="width:26px;height:32px;background:rgba(255,255,255,0.22);border-radius:3px;flex:none;"></div>
+                  <div style="flex:1;margin-top:2px;">
+                    <div style="height:4px;background:rgba(255,255,255,0.4);border-radius:2px;margin-bottom:4px;"></div>
+                    <div style="height:3px;width:72%;background:rgba(255,255,255,0.25);border-radius:2px;margin-bottom:3px;"></div>
+                    <div style="height:3px;width:55%;background:rgba(255,255,255,0.2);border-radius:2px;"></div>
+                  </div>
+                </div>
+                <div style="font-size:8px;color:rgba(255,255,255,0.4);font-family:monospace;margin-top:6px;letter-spacing:.05em;">MEMBER CARD</div>
+              </div>
+            </div>
+
+            <!-- Solicitud de ayuda -->
+            <div style="margin:0 14px 14px;border-radius:14px;overflow:hidden;background:linear-gradient(100deg,#6B1010 0%,#B01E18 55%,#B82020 100%);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;min-height:80px;cursor:pointer;">
+              <div>
+                <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.35;">Solicitud de ayuda y<br>soporte</div>
+                <div style="width:24px;height:24px;border-radius:6px;border:1.5px solid rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" x2="21" y1="14" y2="3"></line>
+                  </svg>
+                </div>
+              </div>
+              <div style="opacity:0.6;flex:none;">
+                <svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Newspaper -->
+            <div style="padding:0 14px 20px;">
+              <div style="font-size:12px;font-weight:700;color:#1C1C1E;letter-spacing:.1em;margin-bottom:12px;display:flex;align-items:center;gap:6px;">
+                <svg width="14" height="11" viewBox="0 0 24 20" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="15" rx="2"></rect><path d="M7 8h10M7 12h6"></path>
+                </svg>
+                NEWSPAPER
+              </div>
+              <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;padding:24px;display:flex;align-items:center;justify-content:center;min-height:128px;">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <div style="width:84px;height:84px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;flex:none;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none"><polygon points="3 11 22 2 13 21 11 13 3 11" fill="white"></polygon></svg>
+                  </div>
+                  <span style="font-size:50px;font-weight:800;color:#1C1C1E;letter-spacing:-3px;line-height:1;">eco</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          </sc-if>
+
+          <!-- ===== NOTIFICACIONES ===== -->
+          <sc-if value="{{ isNotif }}" hint-placeholder-val="">
+          <div style="padding:0 16px;">
+
+            <!-- Notif V1: Solicitud aprobada -->
+            <div onClick="{{ openNotifProg }}" style="padding:14px 0;border-bottom:1px solid #F2F2F7;display:flex;gap:12px;align-items:flex-start;cursor:pointer;">
+              <div style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;">
+                  <div style="font-size:14px;font-weight:700;color:#1C1C1E;">Solicitud aprobada</div>
+                  <div style="font-size:12px;color:#8E8E93;flex:none;margin-left:8px;white-space:nowrap;">16 Jun</div>
+                </div>
+                <div style="font-size:13px;color:#3C3C43;line-height:1.45;">La solicitud de <b>Programador Sr</b> fue aprobada y asignada a RH.</div>
+                <div style="display:inline-flex;align-items:center;gap:3px;margin-top:8px;color:#007AFF;font-size:13px;font-weight:600;">Ver seguimiento <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+              </div>
+            </div>
+
+            <!-- Notif V2: Nuevo prospecto -->
+            <div onClick="{{ openNotifProg }}" style="padding:14px 0;border-bottom:1px solid #F2F2F7;display:flex;gap:12px;align-items:flex-start;cursor:pointer;">
+              <div style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;">
+                  <div style="font-size:14px;font-weight:700;color:#1C1C1E;">Nuevo prospecto registrado</div>
+                  <div style="font-size:12px;color:#8E8E93;flex:none;margin-left:8px;white-space:nowrap;">15 Jun</div>
+                </div>
+                <div style="font-size:13px;color:#3C3C43;line-height:1.45;">RH registró un nuevo prospecto para <b>Programador Sr</b>.</div>
+                <div style="display:inline-flex;align-items:center;gap:3px;margin-top:8px;color:#007AFF;font-size:13px;font-weight:600;">Ver seguimiento <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+              </div>
+            </div>
+
+            <!-- Notif V3: Finalista -->
+            <div onClick="{{ openNotifSup }}" style="padding:14px 0;border-bottom:1px solid #F2F2F7;display:flex;gap:12px;align-items:flex-start;cursor:pointer;">
+              <div style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;">
+                  <div style="font-size:14px;font-weight:700;color:#1C1C1E;">Finalista seleccionado</div>
+                  <div style="font-size:12px;color:#8E8E93;flex:none;margin-left:8px;white-space:nowrap;">14 Jun</div>
+                </div>
+                <div style="font-size:13px;color:#3C3C43;line-height:1.45;">Se seleccionó un finalista para <b>Supervisor Operaciones</b>.</div>
+                <div style="display:inline-flex;align-items:center;gap:3px;margin-top:8px;color:#007AFF;font-size:13px;font-weight:600;">Ver seguimiento <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+              </div>
+            </div>
+
+            <!-- Notif V4: Documentación validada -->
+            <div onClick="{{ openNotifAna }}" style="padding:14px 0;border-bottom:1px solid #F2F2F7;display:flex;gap:12px;align-items:flex-start;cursor:pointer;">
+              <div style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;">
+                  <div style="font-size:14px;font-weight:700;color:#1C1C1E;">Documentación validada</div>
+                  <div style="font-size:12px;color:#8E8E93;flex:none;margin-left:8px;white-space:nowrap;">12 Jun</div>
+                </div>
+                <div style="font-size:13px;color:#3C3C43;line-height:1.45;">La documentación de <b>Analista de Datos</b> fue validada. En proceso de contratación.</div>
+                <div style="display:inline-flex;align-items:center;gap:3px;margin-top:8px;color:#007AFF;font-size:13px;font-weight:600;">Ver seguimiento <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+              </div>
+            </div>
+
+            <!-- Notif 1: Salas -->
+            <div style="padding:14px 0;border-bottom:1px solid #F2F2F7;display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><polygon points="3 11 22 2 13 21 11 13 3 11" fill="white"></polygon></svg>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;">
+                  <div style="font-size:14px;font-weight:700;color:#1C1C1E;">Salas - Aviso</div>
+                  <div style="font-size:12px;color:#8E8E93;flex:none;margin-left:8px;white-space:nowrap;">14 Jun</div>
+                </div>
+                <div style="font-size:13px;color:#3C3C43;line-height:1.45;">La reservación de la sala <b>RRP</b> reservada <b>Sep 24 2025 10:00AM</b> fue cancelada debido a falta de <b>confirmación</b>. La sala esta disponible nuevamente. Recuerda confirmar con anticipación tu próxima reunión.</div>
+              </div>
+            </div>
+
+            <!-- Notif 2: Evaluación -->
+            <div style="padding:14px 0;border-bottom:1px solid #F2F2F7;display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><polygon points="3 11 22 2 13 21 11 13 3 11" fill="white"></polygon></svg>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;">
+                  <div style="font-size:14px;font-weight:700;color:#1C1C1E;">Evaluación auditores</div>
+                  <div style="font-size:12px;color:#8E8E93;flex:none;margin-left:8px;white-space:nowrap;">14 Jun</div>
+                </div>
+                <div style="font-size:13px;color:#3C3C43;line-height:1.45;margin-bottom:10px;">Has recibido una solicitud de evaluación sobre la auditoría realizada recientemente. <b>Por favor, responde la evaluación tomando en cuenta tu experiencia durante la auditoría.</b></div>
+                <div style="display:inline-flex;align-items:center;background:#007AFF;color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:20px;cursor:pointer;white-space:nowrap;">Responder evaluación →</div>
+              </div>
+            </div>
+
+            <!-- Notif 3: Vacaciones -->
+            <div style="padding:14px 0;border-bottom:1px solid #F2F2F7;display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#5C3D11,#A67820);border:2px solid #C8902A;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;">
+                <span style="font-size:13px;font-weight:700;color:#fff;">DC</span>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2px;">
+                  <div style="font-size:14px;color:#1C1C1E;line-height:1.3;"><b>Diego Castillo</b> Solicita vacaciones</div>
+                  <div style="font-size:12px;color:#8E8E93;flex:none;margin-left:8px;white-space:nowrap;">14 Jun</div>
+                </div>
+                <div style="font-size:12.5px;color:#8E8E93;margin-bottom:8px;">2 días seleccionados</div>
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap;">
+                  <div style="background:#F2F2F7;padding:4px 10px;border-radius:8px;font-size:12px;color:#1C1C1E;display:flex;align-items:center;gap:4px;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    19 Sep 2025.
+                  </div>
+                  <span style="font-size:12px;color:#8E8E93;">→</span>
+                  <div style="background:#F2F2F7;padding:4px 10px;border-radius:8px;font-size:12px;color:#1C1C1E;display:flex;align-items:center;gap:4px;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    22 Sep 2025.
+                  </div>
+                </div>
+                <div style="font-size:12px;color:#8E8E93;margin-bottom:10px;">Días restantes: 11, Fecha vencimiento: 22 Jun 2026</div>
+                <div style="display:flex;gap:8px;">
+                  <div style="display:inline-flex;align-items:center;gap:5px;border:1.5px solid #FF3B30;color:#FF3B30;font-size:13px;font-weight:600;padding:7px 14px;border-radius:20px;cursor:pointer;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FF3B30" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                    Reagendar
+                  </div>
+                  <div style="display:inline-flex;align-items:center;gap:5px;background:#34C759;color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:20px;cursor:pointer;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Aprobar
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notif 4: Firma -->
+            <div style="padding:14px 0;border-bottom:1px solid #F2F2F7;display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><polygon points="3 11 22 2 13 21 11 13 3 11" fill="white"></polygon></svg>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;">
+                  <div style="font-size:14px;font-weight:700;color:#1C1C1E;">Recordatorio firma de documento</div>
+                  <div style="font-size:12px;color:#8E8E93;flex:none;margin-left:8px;white-space:nowrap;">14 Jun</div>
+                </div>
+                <div style="font-size:13px;color:#3C3C43;line-height:1.45;">El cliente: ehernandez@grupoeco.com.mx a firmado un documento</div>
+              </div>
+            </div>
+
+            <!-- Notif 5: Aviso general -->
+            <div style="padding:14px 0;display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:40px;height:40px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><polygon points="3 11 22 2 13 21 11 13 3 11" fill="white"></polygon></svg>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;">
+                  <div style="font-size:14px;font-weight:700;color:#1C1C1E;">Aviso general</div>
+                  <div style="font-size:12px;color:#8E8E93;flex:none;margin-left:8px;white-space:nowrap;">14 Jun</div>
+                </div>
+                <div style="font-size:13px;color:#3C3C43;line-height:1.45;">Les informamos que el día <b>Viernes 12 de Diciembre a las 17:00 horas</b> se realizara el servicio de fumigación en Corporativo.</div>
+              </div>
+            </div>
+
+          </div>
+          </sc-if>
+
+          <!-- ===== VACANTES · INICIO ===== -->
+          <sc-if value="{{ vacInicio }}" hint-placeholder-val="">
+          <div style="padding:4px 14px 24px;">
+
+            <!-- Summary 2x2 -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;">
+              <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;padding:14px;">
+                <div style="width:34px;height:34px;border-radius:9px;background:#E5F0FF;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                </div>
+                <div style="font-size:26px;font-weight:800;color:#1C1C1E;line-height:1;">4</div>
+                <div style="font-size:12.5px;color:#8E8E93;margin-top:5px;line-height:1.3;">Vacantes activas</div>
+              </div>
+              <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;padding:14px;">
+                <div style="width:34px;height:34px;border-radius:9px;background:#FFF1DD;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C77E00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+                </div>
+                <div style="font-size:26px;font-weight:800;color:#1C1C1E;line-height:1;">1</div>
+                <div style="font-size:12.5px;color:#8E8E93;margin-top:5px;line-height:1.3;">Pendiente de aprobación</div>
+              </div>
+              <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;padding:14px;">
+                <div style="width:34px;height:34px;border-radius:9px;background:#EDEBFF;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5CE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+                <div style="font-size:26px;font-weight:800;color:#1C1C1E;line-height:1;">3</div>
+                <div style="font-size:12.5px;color:#8E8E93;margin-top:5px;line-height:1.3;">En reclutamiento</div>
+              </div>
+              <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;padding:14px;">
+                <div style="width:34px;height:34px;border-radius:9px;background:#E6F7EC;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F9B5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div style="font-size:26px;font-weight:800;color:#1C1C1E;line-height:1;">2</div>
+                <div style="font-size:12.5px;color:#8E8E93;margin-top:5px;line-height:1.3;">Cubiertas recientemente</div>
+              </div>
+            </div>
+
+            <!-- Mis solicitudes recientes -->
+            <div style="font-size:13px;font-weight:700;color:#1C1C1E;letter-spacing:.01em;margin-bottom:10px;">Mis solicitudes recientes</div>
+            <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;overflow:hidden;">
+              <sc-for list="{{ recent }}" as="r" hint-placeholder-count="3">
+                <div onClick="{{ r.open }}" style="{{ r.rowStyle }}">
+                  <div style="width:40px;height:40px;border-radius:10px;background:#F2F2F7;display:flex;align-items:center;justify-content:center;flex:none;">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                  </div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:15px;font-weight:600;color:#1C1C1E;">{{ r.puesto }}</div>
+                    <div style="display:inline-flex;margin-top:5px;align-items:center;gap:6px;">
+                      <div style="{{ r.dotStyle }}"></div>
+                      <span style="{{ r.estTextStyle }}">{{ r.estado }}</span>
+                    </div>
+                  </div>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+              </sc-for>
+            </div>
+
+          </div>
+          </sc-if>
+
+          <!-- ===== VACANTES · MI PLANTILLA ===== -->
+          <sc-if value="{{ vacPlantilla }}" hint-placeholder-val="">
+          <div style="padding:4px 14px 24px;">
+
+            <!-- Team summary -->
+            <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;padding:16px;margin-bottom:18px;">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                <div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,#5C3D11,#A67820);border:2px solid #C8902A;display:flex;align-items:center;justify-content:center;flex:none;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:16px;font-weight:700;color:#1C1C1E;">Gerente de Sistemas</div>
+                  <div style="font-size:13px;color:#8E8E93;margin-top:1px;">12 posiciones</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <div style="flex:1;background:#E6F7EC;border-radius:10px;padding:10px 8px;text-align:center;">
+                  <div style="font-size:20px;font-weight:800;color:#1F9B5C;line-height:1;">10</div>
+                  <div style="font-size:11px;color:#1F9B5C;margin-top:4px;font-weight:600;">Ocupadas</div>
+                </div>
+                <div style="flex:1;background:#FFF1DD;border-radius:10px;padding:10px 8px;text-align:center;">
+                  <div style="font-size:20px;font-weight:800;color:#C77E00;line-height:1;">1</div>
+                  <div style="font-size:11px;color:#C77E00;margin-top:4px;font-weight:600;">Vacante</div>
+                </div>
+                <div style="flex:1;background:#FFEAEA;border-radius:10px;padding:10px 8px;text-align:center;">
+                  <div style="font-size:20px;font-weight:800;color:#FF3B30;line-height:1;">1</div>
+                  <div style="font-size:11px;color:#FF3B30;margin-top:4px;font-weight:600;">Baja reciente</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Positions -->
+            <div style="font-size:13px;font-weight:700;color:#1C1C1E;margin-bottom:10px;">Posiciones</div>
+            <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;overflow:hidden;">
+              <sc-for list="{{ plantilla }}" as="p" hint-placeholder-count="6">
+                <div style="{{ p.rowStyle }}">
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:15px;font-weight:600;color:#1C1C1E;">{{ p.puesto }}</div>
+                    <div style="display:inline-flex;margin-top:5px;align-items:center;gap:6px;">
+                      <div style="{{ p.dotStyle }}"></div>
+                      <span style="{{ p.estTextStyle }}">{{ p.estado }}</span>
+                    </div>
+                  </div>
+                  <sc-if value="{{ p.action }}" hint-placeholder-val="">
+                    <div onClick="{{ p.solicitar }}" style="display:inline-flex;align-items:center;gap:4px;border:1.5px solid #007AFF;color:#007AFF;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:18px;cursor:pointer;flex:none;white-space:nowrap;">Solicitar reemplazo</div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+
+          </div>
+          </sc-if>
+
+          <!-- ===== VACANTES · MIS SOLICITUDES ===== -->
+          <sc-if value="{{ vacSolic }}" hint-placeholder-val="">
+          <div style="padding:4px 14px 24px;">
+            <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;overflow:hidden;">
+              <sc-for list="{{ solicitudes }}" as="s" hint-placeholder-count="3">
+                <div onClick="{{ s.open }}" style="{{ s.rowStyle }}">
+                  <div style="flex:1;min-width:0;">
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+                      <div style="font-size:15.5px;font-weight:700;color:#1C1C1E;">{{ s.puesto }}</div>
+                      <div style="font-size:12px;color:#8E8E93;flex:none;white-space:nowrap;">{{ s.fecha }}</div>
+                    </div>
+                    <div style="font-size:12px;color:#8E8E93;font-family:monospace;margin-top:3px;letter-spacing:.03em;">{{ s.folio }}</div>
+                    <div style="margin-top:9px;"><span style="{{ s.pillStyle }}">{{ s.estado }}</span></div>
+                  </div>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- ===== VACANTES · DETALLE ===== -->
+          <sc-if value="{{ vacDetalle }}" hint-placeholder-val="">
+          <div style="padding:4px 14px 24px;">
+
+            <!-- Header card -->
+            <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;padding:16px;margin-bottom:18px;">
+              <div style="font-size:19px;font-weight:800;color:#1C1C1E;letter-spacing:-.3px;">{{ sel.puesto }}</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:7px;">
+                <span style="font-size:12.5px;color:#8E8E93;font-family:monospace;">{{ sel.folio }}</span>
+                <span style="width:3px;height:3px;border-radius:50%;background:#C7C7CC;flex:none;"></span>
+                <span style="font-size:12.5px;color:#8E8E93;">{{ sel.fecha }}</span>
+              </div>
+              <div style="margin-top:13px;"><span style="{{ sel.pillStyle }}">{{ sel.estado }}</span></div>
+            </div>
+
+            <!-- Timeline -->
+            <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;padding:18px 16px 6px;margin-bottom:18px;">
+              <div style="font-size:13px;font-weight:700;color:#1C1C1E;margin-bottom:18px;">Seguimiento</div>
+              <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="8">
+                <div style="display:flex;gap:14px;align-items:stretch;">
+                  <div style="display:flex;flex-direction:column;align-items:center;flex:none;">
+                    <div style="{{ t.dotStyle }}">
+                      <sc-if value="{{ t.showCheck }}" hint-placeholder-val="">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </sc-if>
+                      <sc-if value="{{ t.showDot }}" hint-placeholder-val="">
+                        <div style="width:9px;height:9px;border-radius:50%;background:#007AFF;"></div>
+                      </sc-if>
+                    </div>
+                    <sc-if value="{{ t.showLine }}" hint-placeholder-val="">
+                      <div style="{{ t.lineStyle }}"></div>
+                    </sc-if>
+                  </div>
+                  <div style="padding-bottom:18px;">
+                    <div style="{{ t.labelStyle }}">{{ t.label }}</div>
+                    <div style="{{ t.statusStyle }}">{{ t.statusText }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <!-- Actividad reciente -->
+            <div style="font-size:13px;font-weight:700;color:#1C1C1E;margin-bottom:10px;">Actividad reciente</div>
+            <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;overflow:hidden;">
+              <sc-for list="{{ activity }}" as="a" hint-placeholder-count="4">
+                <div style="{{ a.rowStyle }}">
+                  <div style="{{ a.iconWrap }}">
+                    <sc-if value="{{ a.showCheck }}" hint-placeholder-val="">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F9B5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </sc-if>
+                    <sc-if value="{{ a.showDot }}" hint-placeholder-val="">
+                      <div style="width:8px;height:8px;border-radius:50%;background:#007AFF;"></div>
+                    </sc-if>
+                  </div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:13.5px;color:#1C1C1E;line-height:1.4;">{{ a.text }}</div>
+                    <div style="font-size:11.5px;color:#8E8E93;margin-top:2px;">{{ a.time }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+          </div>
+          </sc-if>
+
+          <!-- ===== VACANTES · NUEVA SOLICITUD ===== -->
+          <sc-if value="{{ vacNueva }}" hint-placeholder-val="">
+          <div style="padding:4px 14px 24px;">
+
+            <div style="font-size:13px;font-weight:700;color:#1C1C1E;margin-bottom:10px;">Tipo de solicitud</div>
+            <div style="display:flex;gap:10px;margin-bottom:22px;">
+              <div onClick="{{ pickReemplazo }}" style="{{ typeReempStyle }}">
+                <sc-if value="{{ reempSelected }}" hint-placeholder-val="">
+                  <div style="position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:#007AFF;display:flex;align-items:center;justify-content:center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                </sc-if>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:10px;"><path d="M17 1l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 23l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                <div style="font-size:14px;font-weight:700;color:#1C1C1E;line-height:1.3;">Solicitar reemplazo</div>
+                <div style="font-size:11.5px;color:#8E8E93;margin-top:3px;line-height:1.3;">Cubrir una posición existente</div>
+              </div>
+              <div onClick="{{ pickNueva }}" style="{{ typeNuevaStyle }}">
+                <sc-if value="{{ nuevaSelected }}" hint-placeholder-val="">
+                  <div style="position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:#007AFF;display:flex;align-items:center;justify-content:center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                </sc-if>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:10px;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+                <div style="font-size:14px;font-weight:700;color:#1C1C1E;line-height:1.3;">Nueva posición</div>
+                <div style="font-size:11.5px;color:#8E8E93;margin-top:3px;line-height:1.3;">Crecimiento de plantilla</div>
+              </div>
+            </div>
+
+            <div style="font-size:13px;font-weight:700;color:#1C1C1E;margin-bottom:10px;">Información esencial</div>
+            <div style="background:#fff;border:1.5px solid #E5E5EA;border-radius:14px;overflow:hidden;margin-bottom:16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border-bottom:1px solid #F2F2F7;gap:12px;">
+                <span style="font-size:14px;color:#8E8E93;flex:none;">Puesto</span>
+                <span style="font-size:14.5px;color:#1C1C1E;font-weight:500;text-align:right;">{{ nuevaPuestoLabel }}</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border-bottom:1px solid #F2F2F7;gap:12px;cursor:pointer;">
+                <span style="font-size:14px;color:#8E8E93;flex:none;">Departamento</span>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <span style="font-size:14.5px;color:#1C1C1E;font-weight:500;">Sistemas</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+              </div>
+              <div style="padding:14px;">
+                <div style="font-size:14px;color:#8E8E93;margin-bottom:8px;">Motivo</div>
+                <input type="text" placeholder="Breve descripción del motivo" style="width:100%;border:none;outline:none;font-size:14.5px;color:#1C1C1E;background:transparent;font-family:inherit;padding:0;">
+              </div>
+            </div>
+
+            <div style="font-size:13px;font-weight:700;color:#1C1C1E;margin-bottom:10px;">Urgencia</div>
+            <div style="display:flex;background:#EFEFF0;border-radius:9px;padding:2px;gap:2px;margin-bottom:16px;">
+              <div onClick="{{ urgNormal }}" style="{{ urgNormalStyle }}">Normal</div>
+              <div onClick="{{ urgAlta }}" style="{{ urgAltaStyle }}">Alta</div>
+            </div>
+
+            <div style="display:flex;gap:10px;background:#F2F2F7;border-radius:12px;padding:12px 14px;margin-bottom:18px;align-items:flex-start;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <div style="font-size:12.5px;color:#8E8E93;line-height:1.45;">La captura detallada se completa en el portal web. Desde aquí solo inicias la solicitud para que RH la reciba.</div>
+            </div>
+
+            <div onClick="{{ submitNueva }}" style="background:#007AFF;color:#fff;text-align:center;font-size:16px;font-weight:600;padding:15px;border-radius:14px;cursor:pointer;">Enviar solicitud</div>
+
+          </div>
+          </sc-if>
+
+        </div>
+
+        <!-- BOTTOM NAV -->
+        <sc-if value="{{ showBottomNav }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:none;">
+          <div style="height:1px;background:#E5E5EA;"></div>
+          <div style="display:flex;align-items:flex-start;padding:10px 0 0;background:#fff;">
+            <div onClick="{{ goHome }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span style="font-size:10px;font-weight:600;color:#1C1C1E;">HOME</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="3" height="3" rx=".5"></rect><rect x="18" y="14" width="3" height="3" rx=".5"></rect><rect x="14" y="18" width="3" height="3" rx=".5"></rect><rect x="18" y="18" width="3" height="3" rx=".5"></rect>
+              </svg>
+              <span style="font-size:10px;color:#8E8E93;">LECTOR QR</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect>
+              </svg>
+              <span style="font-size:10px;color:#8E8E93;">KIOSCO</span>
+            </div>
+            <div onClick="{{ openMenu }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              <span style="font-size:10px;color:#8E8E93;">MENU</span>
+            </div>
+          </div>
+          <div style="height:28px;display:flex;align-items:center;justify-content:center;background:#fff;">
+            <div style="width:120px;height:5px;border-radius:3px;background:rgba(0,0,0,0.18);"></div>
+          </div>
+        </div>
+        </sc-if>
+
+      </div>
+
+      <!-- MENU OVERLAY (absolute, on top of everything) -->
+      <sc-if value="{{ menuOpen }}" hint-placeholder-val="">
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,0.38);z-index:50;display:flex;flex-direction:column;justify-content:flex-end;" onClick="{{ closeMenu }}">
+        <div style="background:#fff;border-radius:22px 22px 0 0;padding:20px 20px 0;" onClick="{{ stopProp }}">
+
+          <!-- Menu header -->
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+            <div style="display:flex;align-items:center;gap:9px;">
+              <svg width="18" height="13" viewBox="0 0 18 13" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round">
+                <line x1="0" y1="1.5" x2="18" y2="1.5"></line><line x1="0" y1="6.5" x2="18" y2="6.5"></line><line x1="0" y1="11.5" x2="18" y2="11.5"></line>
+              </svg>
+              <span style="font-size:15px;font-weight:800;color:#1C1C1E;letter-spacing:.08em;">MENU</span>
+            </div>
+            <div onClick="{{ closeMenu }}" style="cursor:pointer;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#F2F2F7;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2.5" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3×3 grid -->
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 8px;margin-bottom:16px;">
+
+            <div onClick="{{ goHome }}" style="display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;">
+              <div style="width:62px;height:62px;border-radius:16px;background:#F8EFD8;display:flex;align-items:center;justify-content:center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C87020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <span style="font-size:10px;font-weight:600;color:#1C1C1E;text-align:center;line-height:1.3;">HOME</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;">
+              <div style="width:62px;height:62px;border-radius:16px;background:#DDE8F6;display:flex;align-items:center;justify-content:center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3565B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <span style="font-size:10px;font-weight:600;color:#1C1C1E;text-align:center;line-height:1.3;">PERFIL</span>
+            </div>
+
+            <div onClick="{{ goVacantes }}" style="display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;">
+              <div style="width:62px;height:62px;border-radius:16px;background:#3C3C3E;display:flex;align-items:center;justify-content:center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path>
+                </svg>
+              </div>
+              <span style="font-size:10px;font-weight:600;color:#1C1C1E;text-align:center;line-height:1.3;">VACANTES</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;">
+              <div style="width:62px;height:62px;border-radius:16px;background:#F8EFD8;display:flex;align-items:center;justify-content:center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C87020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line>
+                </svg>
+              </div>
+              <span style="font-size:10px;font-weight:600;color:#1C1C1E;text-align:center;line-height:1.3;">DIRECTORIO</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;">
+              <div style="width:62px;height:62px;border-radius:16px;background:#DDE8F6;display:flex;align-items:center;justify-content:center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3565B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <span style="font-size:10px;font-weight:600;color:#1C1C1E;text-align:center;line-height:1.3;">RESERVA DE SALAS</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;">
+              <div style="width:62px;height:62px;border-radius:16px;background:#FCEAEA;display:flex;align-items:center;justify-content:center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B52020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <span style="font-size:10px;font-weight:600;color:#1C1C1E;text-align:center;line-height:1.3;">CONTROL ACCESOS</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;">
+              <div style="width:62px;height:62px;border-radius:16px;background:#D3EEE9;display:flex;align-items:center;justify-content:center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#187068" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
+                </svg>
+              </div>
+              <span style="font-size:10px;font-weight:600;color:#1C1C1E;text-align:center;line-height:1.3;">BITACORA EPE</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;">
+              <div style="width:62px;height:62px;border-radius:16px;background:#D5F0DC;display:flex;align-items:center;justify-content:center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#186835" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                </svg>
+              </div>
+              <span style="font-size:10px;font-weight:600;color:#1C1C1E;text-align:center;line-height:1.3;">CULTURA ORGANIZACIONAL</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;">
+              <div style="width:62px;height:62px;border-radius:16px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><polygon points="3 11 22 2 13 21 11 13 3 11" fill="white"></polygon></svg>
+              </div>
+              <span style="font-size:10px;font-weight:600;color:#1C1C1E;text-align:center;line-height:1.3;">ABRIR PORTAL CORPORATIVO WEB</span>
+            </div>
+
+          </div>
+
+          <!-- User bar -->
+          <div style="border-top:1px solid #F2F2F7;padding:12px 0 16px;display:flex;align-items:center;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#5C3D11,#A67820);border:2px solid #C8902A;display:flex;align-items:center;justify-content:center;flex:none;">
+              <span style="font-size:13px;font-weight:700;color:#fff;">DC</span>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:14px;font-weight:700;color:#1C1C1E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Diego Armando Castillo</div>
+              <div style="font-size:12px;color:#8E8E93;">Auxiliar de diseño</div>
+            </div>
+            <div style="width:42px;height:42px;border-radius:50%;background:#D4872A;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+
+const TONE = {
+  blue:  { bg:'#E5F0FF', color:'#007AFF' },
+  green: { bg:'#E6F7EC', color:'#1F9B5C' },
+  amber: { bg:'#FFF1DD', color:'#C77E00' },
+  red:   { bg:'#FFEAEA', color:'#FF3B30' },
+  gray:  { bg:'#F2F2F7', color:'#8E8E93' },
+};
+
+const SOL = [
+  { puesto:'Programador Sr',        folio:'VAC-2026-0142', fecha:'Hace 12 días', estado:'Entrevistas en proceso', step:4, tone:'blue'  },
+  { puesto:'Supervisor Operaciones',folio:'VAC-2026-0138', fecha:'Hace 18 días', estado:'Finalista seleccionado', step:5, tone:'blue'  },
+  { puesto:'Analista de Datos',     folio:'VAC-2026-0131', fecha:'Hace 25 días', estado:'Contratación',           step:6, tone:'green' },
+];
+
+const PLANTILLA = [
+  { puesto:'Programador Sr',     estado:'Ocupado',       tone:'green', action:false },
+  { puesto:'Programador Jr',     estado:'Vacante',       tone:'amber', action:true  },
+  { puesto:'Administrador BD',   estado:'Ocupado',       tone:'green', action:false },
+  { puesto:'QA Tester',          estado:'Baja reciente', tone:'red',   action:true  },
+  { puesto:'Analista de Sistemas',estado:'Ocupado',      tone:'green', action:false },
+  { puesto:'Soporte Técnico',    estado:'Ocupado',       tone:'green', action:false },
+];
+
+const STEP_LABELS = ['Solicitud enviada','Solicitud aprobada','Asignada a RH','Prospectos registrados','Entrevistas en proceso','Finalista seleccionado','Contratación','Vacante cubierta'];
+const ACT_MSG  = ['RH recibió la solicitud.','La solicitud fue aprobada.','La solicitud fue asignada a RH.','RH registró un nuevo prospecto.','Se programó una entrevista.','Se seleccionó un finalista.','Documentación validada.','Vacante cubierta.'];
+const ACT_TIME = ['Hace 12 días','Hace 10 días','Hace 9 días','Hace 5 días','Hace 2 días','Ayer','Hoy','Hoy'];
+
+const pill    = (t) => ({ display:'inline-block', padding:'4px 10px', borderRadius:'8px', fontSize:'12px', fontWeight:600, background:TONE[t].bg, color:TONE[t].color });
+const dot     = (t) => ({ width:'7px', height:'7px', borderRadius:'50%', background:TONE[t].color, flex:'none' });
+const estText = (t) => ({ fontSize:'12.5px', color:TONE[t].color, fontWeight:600 });
+const rowSep  = { display:'flex', alignItems:'center', gap:'12px', padding:'14px', borderBottom:'1px solid #F2F2F7', cursor:'pointer' };
+
+class Component extends DCLogic {
+  state = {
+    screen: 'home',
+    menuOpen: false,
+    vacView: 'inicio',     // inicio | plantilla | solicitudes | detalle | nueva
+    selSol: 0,
+    vacReturn: 'inicio',
+    nuevaType: 'reemplazo',
+    nuevaPuesto: '',
+    urgencia: 'normal',
+  };
+
+  openDetalle(i, from)  { this.setState({ screen:'vacantes', vacView:'detalle', selSol:i, vacReturn:from }); }
+  openFromNotif(i)      { this.setState({ screen:'vacantes', vacView:'detalle', selSol:i, vacReturn:'notificaciones', menuOpen:false }); }
+
+  buildTimeline(cur) {
+    const base = { width:'24px', height:'24px', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flex:'none', boxSizing:'border-box' };
+    return STEP_LABELS.map((label, i) => {
+      const done = i < cur, active = i === cur, isLast = i === STEP_LABELS.length - 1;
+      let dotStyle, labelColor, labelWeight, statusText, statusColor;
+      if (done)        { dotStyle={...base, background:'#1F9B5C'};                          labelColor='#1C1C1E'; labelWeight=600; statusText='Completado'; statusColor='#1F9B5C'; }
+      else if (active) { dotStyle={...base, background:'#fff', border:'2.5px solid #007AFF'};labelColor='#007AFF'; labelWeight=700; statusText='En proceso'; statusColor='#007AFF'; }
+      else             { dotStyle={...base, background:'#fff', border:'2px solid #E5E5EA'};  labelColor='#C7C7CC'; labelWeight=500; statusText='Pendiente';  statusColor='#C7C7CC'; }
+      return {
+        label, isLast, showCheck:done, showDot:active, showLine:!isLast,
+        dotStyle,
+        lineStyle: { width:'2px', flex:1, minHeight:'24px', background: done ? '#1F9B5C' : '#E5E5EA', margin:'2px 0', borderRadius:'1px' },
+        labelStyle: { fontSize:'14.5px', fontWeight:labelWeight, color:labelColor, letterSpacing:'-0.2px' },
+        statusStyle: { fontSize:'12px', color:statusColor, marginTop:'2px', fontWeight:500 },
+        statusText,
+      };
+    });
+  }
+
+  buildActivity(cur) {
+    const out = [];
+    for (let i = 0; i <= cur && i < ACT_MSG.length; i++) {
+      out.push({ text:ACT_MSG[i], time:ACT_TIME[i], done:i < cur, active:i === cur, i });
+    }
+    return out.reverse().slice(0, 5).map((a, idx, arr) => ({
+      text:a.text, time:a.time, showCheck:a.done, showDot:a.active,
+      iconWrap: { width:'30px', height:'30px', borderRadius:'50%', background:a.active ? '#E5F0FF' : '#F2F2F7', display:'flex', alignItems:'center', justifyContent:'center', flex:'none', marginTop:'1px' },
+      rowStyle: { display:'flex', gap:'11px', padding:'13px 14px', borderBottom: idx === arr.length - 1 ? 'none' : '1px solid #F2F2F7', alignItems:'flex-start' },
+    }));
+  }
+
+  renderVals() {
+    const st = this.state;
+    const isHome     = st.screen === 'home';
+    const isNotif    = st.screen === 'notificaciones';
+    const isVacantes = st.screen === 'vacantes';
+    const v = st.vacView;
+    const isVacMain = isVacantes && (v === 'inicio' || v === 'plantilla' || v === 'solicitudes');
+    const isVacSub  = isVacantes && (v === 'detalle' || v === 'nueva');
+
+    const seg = (on) => on
+      ? { flex:1, textAlign:'center', padding:'7px 4px', borderRadius:'7px', fontSize:'13px', fontWeight:600, color:'#1C1C1E', background:'#fff', boxShadow:'0 1px 3px rgba(0,0,0,0.12)', cursor:'pointer' }
+      : { flex:1, textAlign:'center', padding:'7px 4px', borderRadius:'7px', fontSize:'13px', fontWeight:500, color:'#8E8E93', cursor:'pointer' };
+
+    const lastIdx = SOL.length - 1;
+    const mkRow = (i) => ({ ...rowSep, borderBottom: i === lastIdx ? 'none' : '1px solid #F2F2F7' });
+
+    const solicitudes = SOL.map((s, i) => ({ ...s, pillStyle:pill(s.tone), rowStyle:mkRow(i), open:() => this.openDetalle(i, 'solicitudes') }));
+    const recent      = SOL.map((s, i) => ({ puesto:s.puesto, estado:s.estado, dotStyle:dot(s.tone), estTextStyle:estText(s.tone), rowStyle:mkRow(i), open:() => this.openDetalle(i, 'inicio') }));
+
+    const plLast = PLANTILLA.length - 1;
+    const plantilla = PLANTILLA.map((p, i) => ({
+      ...p, dotStyle:dot(p.tone), estTextStyle:estText(p.tone),
+      rowStyle: { display:'flex', alignItems:'center', gap:'12px', padding:'13px 14px', borderBottom: i === plLast ? 'none' : '1px solid #F2F2F7' },
+      solicitar: () => this.setState({ screen:'vacantes', vacView:'nueva', vacReturn:'plantilla', nuevaType:'reemplazo', nuevaPuesto:p.puesto }),
+    }));
+
+    const cur = SOL[st.selSol] || SOL[0];
+    const sel = { ...cur, pillStyle:pill(cur.tone) };
+
+    const typeCard = (on) => on
+      ? { flex:1, border:'2px solid #007AFF', background:'#F0F7FF', borderRadius:'14px', padding:'14px', cursor:'pointer', position:'relative' }
+      : { flex:1, border:'1.5px solid #E5E5EA', background:'#fff', borderRadius:'14px', padding:'14px', cursor:'pointer', position:'relative' };
+
+    const nuevaPuestoLabel = st.nuevaType === 'reemplazo' ? (st.nuevaPuesto || 'Por definir') : 'Por definir';
+
+    return {
+      isHome, isNotif, isVacantes,
+      isVacMain, isVacSub,
+      vacInicio:    isVacantes && v === 'inicio',
+      vacPlantilla: isVacantes && v === 'plantilla',
+      vacSolic:     isVacantes && v === 'solicitudes',
+      vacDetalle:   isVacantes && v === 'detalle',
+      vacNueva:     isVacantes && v === 'nueva',
+      showMainHeader: isHome,
+      showBottomNav:  isHome,
+      menuOpen: st.menuOpen,
+
+      segInicioStyle:    seg(v === 'inicio'),
+      segPlantillaStyle: seg(v === 'plantilla'),
+      segSolicStyle:     seg(v === 'solicitudes'),
+      subTitle:     v === 'nueva' ? 'Nueva solicitud' : 'Detalle',
+      subBackLabel: st.vacReturn === 'notificaciones' ? 'Notificaciones' : 'Vacantes',
+
+      solicitudes, recent, plantilla, sel,
+      timeline: this.buildTimeline(cur.step),
+      activity: this.buildActivity(cur.step),
+
+      reempSelected: st.nuevaType === 'reemplazo',
+      nuevaSelected: st.nuevaType === 'nueva',
+      typeReempStyle: typeCard(st.nuevaType === 'reemplazo'),
+      typeNuevaStyle: typeCard(st.nuevaType === 'nueva'),
+      nuevaPuestoLabel,
+      urgNormalStyle: seg(st.urgencia === 'normal'),
+      urgAltaStyle:   seg(st.urgencia === 'alta'),
+
+      goHome:     () => this.setState({ screen:'home',           menuOpen:false }),
+      goNotif:    () => this.setState({ screen:'notificaciones', menuOpen:false }),
+      goVacantes: () => this.setState({ screen:'vacantes', vacView:'inicio', menuOpen:false }),
+      openMenu:   () => this.setState({ menuOpen:true }),
+      closeMenu:  () => this.setState({ menuOpen:false }),
+      stopProp:   (e) => e.stopPropagation(),
+
+      tabInicio:    () => this.setState({ vacView:'inicio' }),
+      tabPlantilla: () => this.setState({ vacView:'plantilla' }),
+      tabSolic:     () => this.setState({ vacView:'solicitudes' }),
+      goNueva:      () => this.setState({ vacView:'nueva', vacReturn: isVacMain ? v : 'inicio', nuevaType:'reemplazo', nuevaPuesto:'' }),
+      vacBack:      () => { const r = st.vacReturn; if (r === 'notificaciones') this.setState({ screen:'notificaciones' }); else this.setState({ vacView:r }); },
+
+      pickReemplazo: () => this.setState({ nuevaType:'reemplazo' }),
+      pickNueva:     () => this.setState({ nuevaType:'nueva' }),
+      urgNormal:     () => this.setState({ urgencia:'normal' }),
+      urgAlta:       () => this.setState({ urgencia:'alta' }),
+      submitNueva:   () => this.setState({ vacView:'solicitudes', vacReturn:'inicio' }),
+
+      openNotifProg: () => this.openFromNotif(0),
+      openNotifSup:  () => this.openFromNotif(1),
+      openNotifAna:  () => this.openFromNotif(2),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

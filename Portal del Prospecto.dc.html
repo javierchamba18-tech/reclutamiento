@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#23291F;-webkit-font-smoothing:antialiased;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+.ico{display:inline-flex;align-items:center;justify-content:center;}
+input,textarea,select{font-family:inherit;}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-thumb{background:#cdd5e2;border-radius:8px;border:2px solid transparent;background-clip:content-box;}
+</style>
+</helmet>
+
+<div style="min-height:100vh;width:100%;background:#eef1f6;font-size:15px;color:#23291F;">
+
+  <!-- ============ LOGIN ============ -->
+  <sc-if value="{{ notLogged }}" hint-placeholder-val="{{ true }}">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#eef1f6;">
+    <div style="width:100%;max-width:460px;">
+      <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:26px;">
+        <div style="width:58px;height:58px;border-radius:16px;background:#2F6BD6;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 8px 22px rgba(47,107,214,0.28);"><span class="ico" style="font-size:30px;color:#fff;">{{ ico_door_open }}</span></div>
+        <div style="font-size:23px;font-weight:800;letter-spacing:-0.01em;">Portal de Ingreso</div>
+        <div style="font-size:14.5px;color:#7a7568;margin-top:4px;text-align:center;">Completa tu proceso de contratación paso a paso.</div>
+      </div>
+      <div style="background:#fff;border:1px solid #E4E7EF;border-radius:18px;padding:28px 28px 26px;box-shadow:0 12px 36px rgba(60,50,30,0.08);">
+        <div style="font-size:13px;font-weight:600;color:#5a5648;margin-bottom:18px;text-align:center;">Ingresa con los datos que te dio Recursos Humanos</div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+
+          <div>
+            <label style="font-size:13px;font-weight:600;color:#5a5648;display:block;margin-bottom:6px;">CURP</label>
+            <input placeholder="MELL900312MDFNRR04" class="mono" style="width:100%;border:1.5px solid #D8DFE9;border-radius:11px;padding:13px 14px;font-size:14px;outline:none;background:#fff;text-transform:uppercase;" style-focus="border-color:#2F6BD6;"/>
+          </div>
+          <div>
+            <label style="font-size:13px;font-weight:600;color:#5a5648;display:block;margin-bottom:6px;">Clave de acceso (N° de empleado)</label>
+            <input placeholder="Ej. EMP-00142" class="mono" style="width:100%;border:1.5px solid #D8DFE9;border-radius:11px;padding:13px 14px;font-size:14px;outline:none;background:#fff;" style-focus="border-color:#2F6BD6;"/>
+          </div>
+        </div>
+        <div onClick="{{ login }}" style="margin-top:22px;background:#2F6BD6;color:#fff;font-weight:700;font-size:16px;text-align:center;padding:15px;border-radius:12px;cursor:pointer;" style-hover="background:#2657B8;">Ingresar</div>
+        <div style="margin-top:16px;text-align:center;font-size:13px;color:#9a958a;">¿Necesitas ayuda? Escribe a <span style="color:#2F6BD6;font-weight:600;">rh@empresa.mx</span></div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ APP (logged) ============ -->
+  <sc-if value="{{ logged }}" hint-placeholder-val="">
+  <div>
+    <!-- header -->
+    <header style="background:#fff;border-bottom:1px solid #E4E7EF;padding:0 28px;height:70px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:10;">
+      <div style="width:40px;height:40px;border-radius:11px;background:#2F6BD6;display:flex;align-items:center;justify-content:center;flex:none;"><span class="ico" style="font-size:21px;color:#fff;">{{ ico_door_open }}</span></div>
+      <div style="flex:1;line-height:1.2;">
+        <div style="font-weight:700;font-size:15.5px;">Portal de Ingreso</div>
+        <div style="font-size:12.5px;color:#9a958a;">{{ prospecto.empresa }}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="text-align:right;line-height:1.2;white-space:nowrap;"><div style="font-weight:600;font-size:13.5px;">{{ prospecto.nombre }}</div><div class="mono" style="font-size:11px;color:#9a958a;">{{ prospecto.numero }}</div></div>
+        <div style="width:40px;height:40px;border-radius:50%;background:#E9DCCB;color:#8A5A2B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">{{ prospecto.initials }}</div>
+      </div>
+    </header>
+
+    <main style="max-width:860px;margin:0 auto;padding:30px 24px 80px;">
+
+      <!-- back button (sections) -->
+      <sc-if value="{{ showBack }}" hint-placeholder-val="">
+        <div onClick="{{ goHome }}" style="display:inline-flex;align-items:center;gap:7px;font-size:14px;color:#7a7568;font-weight:600;cursor:pointer;margin-bottom:20px;"><span class="ico" style="font-size:18px;">{{ ico_arrow_left }}</span> Volver a mi proceso</div>
+      </sc-if>
+
+      <!-- ===== HOME ===== -->
+      <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;border:1px solid #E4E7EF;border-radius:20px;padding:28px 30px;margin-bottom:22px;display:flex;align-items:center;gap:28px;">
+          <div style="width:118px;height:118px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:{{ ringStyle }};">
+            <div style="width:90px;height:90px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <div style="font-size:27px;font-weight:800;color:#2F6BD6;line-height:1;">{{ progressPct }}%</div>
+              <div style="font-size:11px;color:#9a958a;">completado</div>
+            </div>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:22px;font-weight:800;letter-spacing:-0.01em;">Hola, {{ prospecto.first }} 👋</div>
+            <div style="font-size:14.5px;color:#6a665a;margin-top:5px;line-height:1.5;">Te estás incorporando como <b>{{ prospecto.puesto }}</b>. Completa los pasos pendientes para finalizar tu ingreso.</div>
+            <div style="font-size:13px;color:#9a958a;margin-top:8px;">{{ doneCount }} de {{ totalSteps }} pasos completados</div>
+          </div>
+        </div>
+
+        <!-- next action -->
+        <sc-if value="{{ hasNext }}" hint-placeholder-val="">
+        <div onClick="{{ nextAction.onClick }}" style="background:linear-gradient(100deg,#2F6BD6,#3D7BE8);border-radius:18px;padding:22px 26px;margin-bottom:24px;display:flex;align-items:center;gap:20px;cursor:pointer;box-shadow:0 10px 28px rgba(47,107,214,0.25);">
+          <div style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;flex:none;"><span class="ico" style="font-size:26px;color:#fff;">{{ nextAction.iconEl }}</span></div>
+          <div style="flex:1;color:#fff;">
+            <div style="font-size:12.5px;font-weight:600;opacity:.85;letter-spacing:.03em;text-transform:uppercase;">Tu siguiente paso</div>
+            <div style="font-size:18px;font-weight:700;margin-top:2px;">{{ nextAction.title }}</div>
+            <div style="font-size:13.5px;opacity:.9;margin-top:2px;">{{ nextAction.desc }}</div>
+          </div>
+          <div style="background:#fff;color:#2F6BD6;font-weight:700;font-size:14px;padding:12px 20px;border-radius:11px;flex:none;">Continuar</div>
+        </div>
+        </sc-if>
+
+        <div style="font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9a958a;margin-bottom:12px;">Todas las tareas</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <sc-for list="{{ sections }}" as="s" hint-placeholder-count="5">
+            <div onClick="{{ s.onClick }}" style="{{ s.cardStyle }}">
+              <div style="{{ s.iconWrap }}"><span class="ico" style="font-size:24px;">{{ s.iconEl }}</span></div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:700;font-size:16px;color:#23291F;">{{ s.title }}</div>
+                <div style="font-size:13.5px;color:#7a7568;margin-top:2px;">{{ s.desc }}</div>
+              </div>
+              <span style="{{ s.badgeStyle }}">{{ s.badge }}</span>
+              <span class="ico" style="font-size:22px;color:#c2bdaf;">{{ s.chevronEl }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top:24px;background:#FBF6EC;border:1px solid #efe1cb;border-radius:14px;padding:16px 18px;display:flex;gap:13px;align-items:flex-start;">
+          <span class="ico" style="font-size:20px;color:#8A5A2B;flex:none;margin-top:1px;">{{ ico_info }}</span>
+          <div style="font-size:13.5px;color:#8A5A2B;line-height:1.5;">¿Se te complica subir documentos? Recursos Humanos puede ayudarte a completar tu proceso. Escríbenos a <b>rh@empresa.mx</b> o al WhatsApp <b>55 1234 5678</b>.</div>
+        </div>
+      </sc-if>
+
+      <!-- ===== DATOS PERSONALES ===== -->
+      <sc-if value="{{ isDatos }}" hint-placeholder-val="">
+        <div style="font-size:24px;font-weight:800;margin-bottom:4px;">Datos personales</div>
+        <div style="font-size:14.5px;color:#7a7568;margin-bottom:22px;">Revisa que tu información sea correcta.</div>
+        <div style="background:#fff;border:1px solid #E4E7EF;border-radius:18px;padding:26px 28px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+            <sc-for list="{{ datosCampos }}" as="c" hint-placeholder-count="6">
+              <div style="{{ c.wrap }}">
+                <label style="font-size:13px;font-weight:600;color:#5a5648;display:block;margin-bottom:6px;">{{ c.label }}</label>
+                <input value="{{ c.value }}" style="width:100%;border:1.5px solid #D8DFE9;border-radius:11px;padding:12px 14px;font-size:14.5px;outline:none;background:#fff;" style-focus="border-color:#2F6BD6;"/>
+              </div>
+            </sc-for>
+          </div>
+          <div onClick="{{ goHome }}" style="margin-top:22px;background:#2F6BD6;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:14px;border-radius:12px;cursor:pointer;" style-hover="background:#2657B8;">Guardar y continuar</div>
+        </div>
+      </sc-if>
+
+      <!-- ===== DOCUMENTACIÓN ===== -->
+      <sc-if value="{{ isDocumentos }}" hint-placeholder-val="">
+        <div style="font-size:24px;font-weight:800;margin-bottom:4px;">Documentación</div>
+        <div style="font-size:14.5px;color:#7a7568;margin-bottom:22px;">Sube los documentos solicitados. Recursos Humanos los revisará.</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <sc-for list="{{ docs }}" as="d" hint-placeholder-count="6">
+            <div style="background:#fff;border:1px solid {{ d.borderColor }};border-radius:15px;padding:18px 20px;">
+              <div style="display:flex;align-items:center;gap:15px;">
+                <div style="{{ d.iconWrap }}"><span class="ico" style="font-size:22px;">{{ d.iconEl }}</span></div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:700;font-size:15.5px;">{{ d.label }}</div>
+                  <div style="font-size:13px;color:#9a958a;margin-top:1px;">{{ d.hint }}</div>
+                </div>
+                <span style="{{ d.statusStyle }}">{{ d.statusLabel }}</span>
+              </div>
+              <sc-if value="{{ d.showReject }}" hint-placeholder-val="">
+                <div style="margin-top:13px;background:#FBEBE9;border:1px solid #f1d4d0;border-radius:11px;padding:11px 14px;font-size:13px;color:#B23A30;display:flex;gap:9px;align-items:flex-start;"><span class="ico" style="font-size:17px;flex:none;margin-top:1px;">{{ ico_alert }}</span><div><b>Motivo del rechazo:</b> {{ d.motivo }}</div></div>
+              </sc-if>
+              <sc-if value="{{ d.showUpload }}" hint-placeholder-val="">
+
+                <!-- Sin archivo seleccionado -->
+                <sc-if value="{{ d.hasPending }}" hint-placeholder-val="">
+                  <!-- Archivo seleccionado: preview + enviar -->
+                  <div style="margin-top:12px;background:#F4F6F9;border:1px solid #D8DFE9;border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:12px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F6BD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                    <span style="flex:1;font-size:13.5px;color:#1F242E;font-weight:500;word-break:break-all;">{{ d.pendingName }}</span>
+                    <div onClick="{{ d.selectFile }}" style="font-size:12px;color:#9a9ea8;cursor:pointer;white-space:nowrap;text-decoration:underline;">Cambiar</div>
+                  </div>
+                  <div onClick="{{ d.sendFile }}" style="margin-top:10px;background:#2F6BD6;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:13px;border-radius:12px;cursor:pointer;" style-hover="background:#245a9e;">Enviar documento</div>
+                </sc-if>
+                <sc-if value="{{ d.hasPending }}" hint-placeholder-val=""><!-- inverse handled below --></sc-if>
+                <!-- Botón seleccionar -->
+                <div onClick="{{ d.selectFile }}" style="margin-top:10px;border:1.5px solid #D8DFE9;border-radius:12px;padding:14px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:#fff;" style-hover="border-color:#2F6BD6;background:#F5F8FE;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F6BD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                  <span style="font-size:14.5px;font-weight:700;color:#2F6BD6;">Subir archivo</span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:16px;background:#EDF2FC;border:1px solid #cdddf7;border-radius:13px;padding:14px 16px;display:flex;gap:11px;align-items:flex-start;">
+          <span class="ico" style="font-size:19px;color:#2F6BD6;flex:none;margin-top:1px;">{{ ico_shield }}</span>
+          <div style="font-size:13px;color:#3a5a8a;line-height:1.5;">Por tu seguridad, una vez enviado un documento solo podrás ver su <b>estado</b>. Si es rechazado, verás el motivo aquí mismo para reenviarlo.</div>
+        </div>
+      </sc-if>
+
+      <!-- ===== CUESTIONARIO ===== -->
+      <sc-if value="{{ isCuestionario }}" hint-placeholder-val="">
+        <div style="font-size:24px;font-weight:800;margin-bottom:4px;">Cuestionario de ingreso</div>
+        <div style="font-size:14.5px;color:#7a7568;margin-bottom:20px;">Unas preguntas rápidas para tu expediente.</div>
+        <sc-if value="{{ quizDone }}" hint-placeholder-val="">
+          <div style="background:#fff;border:1px solid #E4E7EF;border-radius:18px;padding:44px 28px;text-align:center;">
+            <div style="width:64px;height:64px;border-radius:50%;background:#E8F3EC;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;"><span class="ico" style="font-size:34px;color:#1F7A4D;">{{ ico_check }}</span></div>
+            <div style="font-size:19px;font-weight:800;">¡Cuestionario completado!</div>
+            <div style="font-size:14px;color:#7a7568;margin-top:6px;">Gracias por responder. Ya puedes continuar con tu proceso.</div>
+            <div onClick="{{ goHome }}" style="margin-top:22px;display:inline-block;background:#2F6BD6;color:#fff;font-weight:700;font-size:15px;padding:13px 26px;border-radius:12px;cursor:pointer;">Volver a mi proceso</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ quizActive }}" hint-placeholder-val="">
+          <div style="background:#fff;border:1px solid #E4E7EF;border-radius:18px;padding:28px 30px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+              <div style="flex:1;height:7px;background:#E4E8F0;border-radius:5px;overflow:hidden;"><div style="{{ quizBar }}"></div></div>
+              <span style="font-size:13px;font-weight:600;color:#9a958a;white-space:nowrap;">{{ quizStepLabel }}</span>
+            </div>
+            <div style="font-size:18px;font-weight:700;line-height:1.4;margin-bottom:18px;">{{ quizQuestion }}</div>
+            <sc-if value="{{ quizHasOptions }}" hint-placeholder-val="">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <sc-for list="{{ quizOptions }}" as="o" hint-placeholder-count="2">
+                  <div onClick="{{ o.choose }}" style="border:1.5px solid #D8DFE9;border-radius:12px;padding:15px 18px;font-size:15px;font-weight:600;cursor:pointer;background:#fff;" style-hover="border-color:#2F6BD6;background:#F5F8FE;">{{ o.label }}</div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ quizHasText }}" hint-placeholder-val="">
+              <input placeholder="Escribe aquí…" style="width:100%;border:1.5px solid #D8DFE9;border-radius:12px;padding:14px;font-size:15px;outline:none;background:#fff;" style-focus="border-color:#2F6BD6;"/>
+              <div onClick="{{ quizNext }}" style="margin-top:16px;background:#2F6BD6;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:14px;border-radius:12px;cursor:pointer;">Siguiente</div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <!-- ===== CITA ===== -->
+      <sc-if value="{{ isCita }}" hint-placeholder-val="">
+        <div style="font-size:24px;font-weight:800;margin-bottom:4px;">Cita de ingreso</div>
+        <div style="font-size:14.5px;color:#7a7568;margin-bottom:22px;">Tu cita para firma de contrato y entrega de equipo.</div>
+        <div style="background:#fff;border:1px solid #E4E7EF;border-radius:18px;padding:28px 30px;">
+          <div style="display:flex;align-items:center;gap:18px;padding-bottom:20px;border-bottom:1px solid #F0EBE0;">
+            <div style="width:64px;height:64px;border-radius:15px;background:#EDF2FC;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;"><div style="font-size:11px;font-weight:700;color:#2F6BD6;text-transform:uppercase;">Jul</div><div style="font-size:24px;font-weight:800;color:#2F6BD6;line-height:1;">01</div></div>
+            <div><div style="font-size:18px;font-weight:700;">Martes 1 de julio, 2026</div><div style="font-size:14.5px;color:#7a7568;margin-top:3px;">9:00 AM · Recursos Humanos</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-top:18px;">
+            <div style="display:flex;gap:12px;align-items:center;font-size:14.5px;color:#3a4250;"><span class="ico" style="font-size:19px;color:#9a958a;">{{ ico_pin }}</span> Oficinas corporativas — Av. Reforma 222, piso 8, CDMX</div>
+            <div style="display:flex;gap:12px;align-items:center;font-size:14.5px;color:#3a4250;"><span class="ico" style="font-size:19px;color:#9a958a;">{{ ico_user }}</span> Te atenderá: Paola Cárdenas (Recursos Humanos)</div>
+            <div style="display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#3a4250;"><span class="ico" style="font-size:19px;color:#9a958a;margin-top:2px;">{{ ico_briefcase }}</span> Lleva: identificación oficial original y comprobante de domicilio.</div>
+          </div>
+          <sc-if value="{{ citaConfirmed }}" hint-placeholder-val="">
+            <div style="margin-top:22px;background:#E8F3EC;border:1px solid #c9e6d4;border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:15px;color:#1F7A4D;display:flex;align-items:center;justify-content:center;gap:8px;"><span class="ico" style="font-size:20px;">{{ ico_check }}</span> Asistencia confirmada</div>
+          </sc-if>
+          <sc-if value="{{ citaPending }}" hint-placeholder-val="">
+            <div style="display:flex;gap:12px;margin-top:22px;">
+              <div onClick="{{ confirmCita }}" style="flex:1;background:#2F6BD6;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:14px;border-radius:12px;cursor:pointer;" style-hover="background:#2657B8;">Confirmar asistencia</div>
+              <div style="border:1.5px solid #D8DFE9;color:#6a665a;font-weight:600;font-size:15px;text-align:center;padding:14px 22px;border-radius:12px;cursor:pointer;">Reagendar</div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- ===== CONTRATO ===== -->
+      <sc-if value="{{ isContrato }}" hint-placeholder-val="">
+        <div style="font-size:24px;font-weight:800;margin-bottom:4px;">Contrato</div>
+        <div style="font-size:14.5px;color:#7a7568;margin-bottom:22px;">Información sobre la firma de tu contrato de ingreso.</div>
+
+        <!-- Pendiente -->
+        <sc-if value="{{ contratoLocked }}" hint-placeholder-val="">
+          <div style="background:#fff;border:1px solid #E4E7EF;border-radius:18px;padding:40px 28px;text-align:center;">
+            <div style="width:60px;height:60px;border-radius:50%;background:#F4F6F9;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+              <span class="ico" style="font-size:28px;color:#b0aaa0;">{{ ico_clock }}</span>
+            </div>
+            <div style="font-size:17px;font-weight:800;color:#5a5648;margin-bottom:8px;">Pendiente</div>
+            <div style="font-size:14px;color:#7a7568;line-height:1.65;max-width:400px;margin:0 auto;">Tu contrato estará disponible una vez que hayas completado tu documentación y el cuestionario de ingreso. Te notificaremos cuando esté listo.</div>
+          </div>
+        </sc-if>
+
+        <!-- Disponible -->
+        <sc-if value="{{ contratoReady }}" hint-placeholder-val="">
+          <div style="background:#fff;border:1px solid #E4E7EF;border-radius:18px;overflow:hidden;">
+            <div style="background:linear-gradient(135deg,#1a4fa0 0%,#2F6BD6 100%);padding:32px 30px;color:#fff;">
+              <div style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+                <span class="ico" style="font-size:26px;color:#fff;">{{ ico_file }}</span>
+              </div>
+              <div style="font-size:20px;font-weight:800;margin-bottom:6px;">¡Tu contrato está listo!</div>
+              <div style="font-size:14.5px;opacity:0.85;line-height:1.6;">Tu proceso de contratación está a un paso de completarse. Asiste a tu cita de ingreso para revisar y firmar tu contrato en presencia del equipo de Recursos Humanos.</div>
+            </div>
+            <div style="padding:26px 30px;">
+              <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;">
+                <div style="width:40px;height:40px;border-radius:10px;background:#EDF2FC;display:flex;align-items:center;justify-content:center;flex:none;">
+                  <span class="ico" style="font-size:20px;color:#2F6BD6;">{{ ico_calendar }}</span>
+                </div>
+                <div>
+                  <div style="font-weight:700;font-size:14.5px;color:#2a2620;">Cita de firma programada</div>
+                  <div style="font-size:13.5px;color:#7a7568;margin-top:3px;">Martes 1 de julio, 2025 · 9:00 AM · Oficinas corporativas, piso 3</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:14px;">
+                <div style="width:40px;height:40px;border-radius:10px;background:#FBF1DD;display:flex;align-items:center;justify-content:center;flex:none;">
+                  <span class="ico" style="font-size:20px;color:#9A6B12;">{{ ico_info }}</span>
+                </div>
+                <div>
+                  <div style="font-weight:700;font-size:14.5px;color:#2a2620;">¿Qué llevar?</div>
+                  <div style="font-size:13.5px;color:#7a7568;margin-top:3px;line-height:1.6;">Identificación oficial vigente. El contrato se firmará de forma presencial durante tu cita de ingreso.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </sc-if>
+
+    </main>
+
+    <!-- ===== MODAL CONFIRMAR ENVÍO ===== -->
+    <sc-if value="{{ showConfirmModal }}" hint-placeholder-val="">
+      <div style="position:fixed;inset:0;background:rgba(35,41,31,0.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;" onClick="{{ closeModal }}">
+        <div style="background:#fff;border-radius:22px;padding:30px 30px 26px;max-width:400px;width:100%;box-shadow:0 24px 64px rgba(35,41,31,0.2);" onClick="{{ stopPropagation }}">
+          <div style="width:50px;height:50px;border-radius:14px;background:#FBF1DD;display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9A6B12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          </div>
+          <div style="font-size:19px;font-weight:800;margin-bottom:8px;">¿Enviar documento?</div>
+          <div style="font-size:14.5px;color:#5a5648;line-height:1.65;margin-bottom:24px;">Asegúrate de subir el archivo correcto. Una vez enviado, <b>no podrás modificarlo</b>.</div>
+          <div style="display:flex;gap:10px;">
+            <div onClick="{{ closeModal }}" style="flex:1;border:1.5px solid #D8DFE9;color:#5a5648;font-weight:600;font-size:15px;text-align:center;padding:13px;border-radius:12px;cursor:pointer;" style-hover="background:#F4F6F9;">Cancelar</div>
+            <div onClick="{{ confirmSend }}" style="flex:1;background:#2F6BD6;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:13px;border-radius:12px;cursor:pointer;" style-hover="background:#2657B8;">Sí, enviar</div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    logged: false,
+    screen: 'home',
+    docStatus: {}, docPending: {},
+    quizStep: 0,
+    quizDone: false,
+    citaConfirmed: false,
+    contratoSigned: false,
+    confirmModal: null,
+  };
+
+  prospecto = { nombre:'Laura Méndez', first:'Laura', initials:'LM', puesto:'Supervisor de Operaciones', numero:'PROV-04822', empresa:'Grupo Corporativo · Ingreso 01 jul 2026' };
+
+  docDefs = [
+    ['INE / Identificación oficial','aprobado','Identificación vigente por ambos lados',''],
+    ['CURP','aprobado','Constancia de la CURP',''],
+    ['Comprobante de domicilio','rechazado','No mayor a 3 meses','El documento se ve borroso. Por favor reenvíalo con mejor calidad.'],
+    ['Acta de nacimiento','revision','Copia legible',''],
+    ['Comprobante de estudios','pendiente','Título o certificado',''],
+    ['Constancia de situación fiscal','pendiente','Emitida por el SAT',''],
+  ];
+
+  quiz = [
+    { q:'¿Tienes alguna alergia o condición médica que debamos conocer?', opts:['No, ninguna','Sí, lo especificaré'] },
+    { q:'Nombre completo de tu contacto de emergencia', text:true },
+    { q:'Teléfono de tu contacto de emergencia', text:true },
+    { q:'¿Cuentas con cuenta bancaria para el depósito de tu nómina?', opts:['Sí, tengo cuenta','No, necesito apoyo'] },
+  ];
+
+  icon(kebab){ const Lk=window.lucide; if(!Lk||!Lk.icons||!kebab) return null; const p=kebab.split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(''); const node=Lk.icons[p]; if(!node) return null; const kids=node.map((c,i)=>React.createElement(c[0],{key:i,...c[1]})); return React.createElement('svg',{width:'1em',height:'1em',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round',style:{display:'block',flex:'none'}},kids); }
+  componentDidMount(){ if(!(window.lucide&&window.lucide.icons)){ this._iv=setInterval(()=>{ if(window.lucide&&window.lucide.icons){ clearInterval(this._iv); this.forceUpdate(); } },100); } }
+  componentWillUnmount(){ if(this._iv) clearInterval(this._iv); }
+
+  docStatusOf(i){ return this.state.docStatus[i] || this.docDefs[i][1]; }
+  docsComplete(){ return this.docDefs.every((d,i)=>{ const s=this.docStatusOf(i); return s==='aprobado'||s==='revision'; }); }
+
+  renderVals(){
+    const st = this.state;
+    const ico = (n)=>this.icon(n);
+
+    // ---- progress ----
+    const stepsState = { datos:true, documentos:this.docsComplete(), cuestionario:st.quizDone, cita:st.citaConfirmed };
+    const totalSteps = 5;
+    const doneCount = Object.values(stepsState).filter(Boolean).length;
+    const progressPct = Math.round((doneCount/totalSteps)*100);
+
+    const docMeta = { aprobado:{fg:'#1F7A4D',bg:'#E8F3EC',l:'Aprobado'}, rechazado:{fg:'#B23A30',bg:'#FBEBE9',l:'Rechazado'}, revision:{fg:'#2C5FD6',bg:'#E9F0FC',l:'En revisión'}, pendiente:{fg:'#9A6B12',bg:'#FBF1DD',l:'Por enviar'} };
+
+    // ---- section cards ----
+    const secDefs = [
+      ['datos','Datos personales','Tu información de contacto y personal','user'],
+      ['documentos','Documentación','Sube los documentos solicitados','file-text'],
+      ['cuestionario','Cuestionario de ingreso','Responde unas preguntas rápidas','clipboard-list'],
+      ['cita','Cita de ingreso','Confirma tu cita de firma','calendar-check'],
+    ];
+    const sectionStatus = (id)=>{
+      if(id==='datos') return stepsState.datos?'done':'todo';
+      if(id==='documentos'){ if(this.docsComplete()) return 'done'; const anyRej=this.docDefs.some((d,i)=>this.docStatusOf(i)==='rechazado'); return anyRej?'attention':'progress'; }
+      if(id==='cuestionario') return st.quizDone?'done':'todo';
+      if(id==='cita') return st.citaConfirmed?'done':'todo';
+      if(id==='contrato'){ if(st.contratoSigned) return 'done'; return (this.docsComplete()&&st.quizDone)?'todo':'locked'; }
+    };
+    const statusBadge = { done:{l:'Completado',fg:'#1F7A4D',bg:'#E8F3EC'}, progress:{l:'En progreso',fg:'#2C5FD6',bg:'#E9F0FC'}, attention:{l:'Requiere acción',fg:'#B23A30',bg:'#FBEBE9'}, todo:{l:'Pendiente',fg:'#9A6B12',bg:'#FBF1DD'}, locked:{l:'Bloqueado',fg:'#9a958a',bg:'#F0EBE0'} };
+    const docsProgress = `${this.docDefs.filter((d,i)=>this.docStatusOf(i)==='aprobado').length}/${this.docDefs.length} validados`;
+    const sections = secDefs.map(([id,title,desc,icn])=>{
+      const stt = sectionStatus(id); const b=statusBadge[stt]; const locked=stt==='locked';
+      const iwBg = stt==='done'?'#E8F3EC':stt==='attention'?'#FBEBE9':locked?'#F0EBE0':'#EDF2FC';
+      const iwFg = stt==='done'?'#1F7A4D':stt==='attention'?'#B23A30':locked?'#a59d8a':'#2F6BD6';
+      return { title, desc: id==='documentos'?docsProgress:desc, badge:b.l, iconEl:ico(locked?'lock':icn), chevronEl:ico('chevron-right'),
+        iconWrap:`width:50px;height:50px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:${iwBg};color:${iwFg};`,
+        badgeStyle:`display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;color:${b.fg};background:${b.bg};white-space:nowrap;`,
+        cardStyle:`background:#fff;border:1px solid ${stt==='attention'?'#f1d4d0':'#E8E2D5'};border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:16px;cursor:${locked?'default':'pointer'};${locked?'opacity:.7;':''}`,
+        onClick: locked?(()=>{}):(()=>this.setState({screen:id})) };
+    });
+
+    // ---- next action ----
+    const order=['documentos','cuestionario','cita'];
+    const nextId = order.find(id=>{ const s=sectionStatus(id); return s!=='done'&&s!=='locked'; });
+    const nextMap = {
+      documentos:{title:'Subir tu documentación',desc:'Te faltan documentos por enviar o reenviar',icn:'file-text'},
+      cuestionario:{title:'Responder el cuestionario',desc:'Solo te tomará un par de minutos',icn:'clipboard-list'},
+      cita:{title:'Confirmar tu cita de ingreso',desc:'Martes 1 de julio, 9:00 AM',icn:'calendar-check'},
+      contrato:{title:'Firmar tu contrato',desc:'El último paso de tu proceso',icn:'file-pen'},
+    };
+    const nm = nextId?nextMap[nextId]:null;
+    const nextAction = nm?{ title:nm.title, desc:nm.desc, iconEl:ico(nm.icn), onClick:()=>this.setState({screen:nextId}) }:{};
+
+    // ---- datos ----
+    const datosCampos = [
+      {label:'Nombre completo', value:'Laura Méndez Ríos'},
+      {label:'Fecha de nacimiento', value:'12/03/1990'},
+      {label:'CURP', value:'MERL900312MDFNRR04'},
+      {label:'NSS', value:'12 34 56 7890 1'},
+      {label:'Teléfono', value:'55 2841 0093'},
+      {label:'Correo electrónico', value:'laura.mendez@correo.mx'},
+      {label:'Dirección', value:'Calle Pino 45, Col. Del Valle, CDMX', wrap:'grid-column:1 / -1;'},
+    ];
+
+    // ---- docs ----
+    const docs = this.docDefs.map((d,i)=>{
+      const s=this.docStatusOf(i); const m=docMeta[s];
+      const iwBg = s==='aprobado'?'#E8F3EC':s==='rechazado'?'#FBEBE9':s==='revision'?'#E9F0FC':'#FBF1DD';
+      return { label:d[0], hint:d[2], motivo:d[3], statusLabel:m.l, statusStyle:`display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;color:${m.fg};background:${m.bg};white-space:nowrap;`,
+        borderColor: s==='rechazado'?'#f1d4d0':'#E8E2D5',
+        iconWrap:`width:46px;height:46px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:${iwBg};color:${m.fg};`,
+        iconEl: ico(s==='aprobado'?'file-check':s==='rechazado'?'file-x':'file-text'),
+        showReject: s==='rechazado',
+        showUpload: s==='pendiente'||s==='rechazado',
+        hasPending: !!(st.docPending||{})[i],
+        pendingName: (st.docPending||{})[i]||'',
+        selectFile:()=>{
+          const names=['documento_'+d[0].replace(/[^a-z]/gi,'_').toLowerCase()+'.pdf','archivo_escaneado.pdf','img_'+Date.now().toString().slice(-4)+'.jpg'];
+          const fake=names[i%names.length];
+          this.setState({docPending:{...(st.docPending||{}),[i]:fake}});
+        },
+        sendFile:()=>this.setState({confirmModal:i}),
+        upload:()=>this.setState({docStatus:{...st.docStatus,[i]:'revision'}}) };
+    });
+
+    // ---- quiz ----
+    const quizActive = !st.quizDone;
+    const cur = this.quiz[st.quizStep] || this.quiz[0];
+    const quizOptions = (cur.opts||[]).map(o=>({ label:o, choose:()=>this.advanceQuiz() }));
+    const quizNext = ()=>this.advanceQuiz();
+
+    // ---- cita / contrato ----
+    const reqsDone = this.docsComplete() && st.quizDone;
+
+    return {
+      notLogged: !st.logged, logged: st.logged,
+      login:()=>this.setState({logged:true, screen:'home'}),
+      prospecto: this.prospecto,
+      goHome:()=>this.setState({screen:'home'}),
+      showBack: st.screen!=='home',
+      isHome: st.screen==='home', isDatos: st.screen==='datos', isDocumentos: st.screen==='documentos',
+      isCuestionario: st.screen==='cuestionario', isCita: st.screen==='cita', isContrato: st.screen==='contrato',
+      progressPct, doneCount, totalSteps,
+      ringStyle:`conic-gradient(#2F6BD6 ${progressPct*3.6}deg, #EAE3D4 0)`,
+      sections, hasNext: !!nextId, nextAction,
+      datosCampos, docs,
+      quizDone: st.quizDone, quizActive,
+      quizQuestion: cur.q, quizHasOptions: !!cur.opts, quizHasText: !!cur.text, quizOptions, quizNext,
+      quizStepLabel: `${st.quizStep+1} de ${this.quiz.length}`,
+      quizBar:`height:100%;width:${((st.quizStep)/(this.quiz.length))*100}%;background:#2F6BD6;border-radius:5px;transition:width .3s;`,
+      citaConfirmed: st.citaConfirmed, citaPending: !st.citaConfirmed, confirmCita:()=>this.setState({citaConfirmed:true}),
+      contratoLocked: !reqsDone, contratoReady: reqsDone, contratoSigned: st.contratoSigned, contratoUnsigned: !st.contratoSigned,
+      signContrato:()=>this.setState({contratoSigned:true}),
+      ico_door_open: ico('door-open'), ico_arrow_left: ico('arrow-left'), ico_info: ico('info'),
+      ico_upload: ico('upload'), ico_alert: ico('alert-circle'), ico_shield: ico('shield-check'),
+      ico_check: ico('check'), ico_pin: ico('map-pin'), ico_user: ico('user'), ico_briefcase: ico('briefcase'),
+      ico_lock: ico('lock'), ico_file: ico('file-text'), ico_pen: ico('pen-line'), ico_clock: ico('clock'), ico_calendar: ico('calendar'),
+      showConfirmModal: st.confirmModal !== null && st.confirmModal !== undefined,
+      confirmSend: ()=>{ const i=st.confirmModal; this.setState({docStatus:{...st.docStatus,[i]:'revision'},docPending:{...(st.docPending||{}),[i]:null},confirmModal:null}); },
+      closeModal: ()=>this.setState({confirmModal:null}),
+      stopPropagation: (e)=>e.stopPropagation(),
+    };
+  }
+
+  advanceQuiz(){
+    const next = this.state.quizStep + 1;
+    if(next >= this.quiz.length) this.setState({ quizDone:true });
+    else this.setState({ quizStep: next });
+  }
+}
+</script>
+</body>
+</html>
